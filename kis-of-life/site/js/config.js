@@ -2,7 +2,7 @@
 // preview: true  → 준비 중 링크를 주황 점선으로 보여주고, 누르면 "준비 중" 안내가 떠요.
 // preview: false → 준비 중 링크는 화면에서 숨겨요. 실제로 공개할 때 false로 바꿔요.
 window.KIS_SITE = {
-  preview: true,
+  preview: false,
   signupUrl: "https://jkw-mac-server.tail139a94.ts.net/",   // 가입·로그인 페이지 주소, 예: https://example.com/
   serviceUrl: "https://jkw-mac-server.tail139a94.ts.net",  // 서비스 주소(끝에 / 없이). Claude 커넥터 주소는 이 주소 + /mcp 로 만들어져요.
   appUrl: "",      // 안드로이드 앱 받는 곳 (플레이 스토어 또는 APK 주소)
