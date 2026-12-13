@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 C · 캐릭터 벤토 | RealsnakeStudio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efeaff;--card:#fff;--ink:#231a3d;--soft:#6e6690;--lav:#b9a6ff;--teal:#2fc4b2;--blue:#4b8bff;--pink:#ff7eb6;--deep:#1d1640}
+*{box-sizing:border-box;margin:0}body{word-break:keep-all;background:var(--bg);color:var(--ink);font-family:Pretendard,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;margin:16px 0;padding:10px 12px 10px 16px;background:#fff;border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Jua;font-size:20px}.brand img{width:36px;border-radius:50%}
+.pill{padding:12px 22px;border-radius:999px;font-weight:800;background:var(--deep);color:#fff;display:inline-block}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:14px;margin:18px 0}
+.t{background:var(--card);border-radius:28px;padding:26px;position:relative;overflow:hidden}
+.hero{grid-column:span 2;grid-row:span 2;background:var(--deep);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.tag{display:inline-block;background:#ffffff1f;padding:6px 12px;border-radius:999px;font-size:13px}
+h1{font-family:Jua;font-weight:400;font-size:clamp(36px,4.6vw,60px);line-height:1.15;margin:18px 0}h1 span{color:var(--lav)}
+.hero p{color:#cfc8f5}.hero .pill{background:var(--lav);color:var(--deep);margin-top:22px;width:fit-content}
+.mascot{grid-column:span 2;grid-row:span 2;padding:0;background:#0b0b1a}.mascot img{width:100%;height:100%;object-fit:cover;display:block}
+.sticker{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:18px;padding:10px 14px;font-family:Jua;font-size:18px;transform:rotate(-4deg)}
+.f h3{font-family:Jua;font-weight:400;font-size:22px;margin:12px 0 4px}.f p{color:var(--soft);font-size:15px}
+.emo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#fff}
+h2{font-family:Jua;font-weight:400;font-size:clamp(28px,3.6vw,42px);margin:56px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.steps .t b{font-family:Jua;font-size:44px;color:var(--lav)}
+.steps h3{font-family:Jua;font-weight:400;font-size:22px}.steps p{color:var(--soft)}
+.chs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ch{border-radius:28px;padding:26px;color:#fff;display:flex;flex-direction:column;gap:30px;font-family:Jua;font-size:28px}
+.ch small{font-family:Pretendard;font-size:14px;opacity:.85}.yt{background:#ff4b4b}.tt{background:#111}.ig{background:linear-gradient(135deg,#ff9a3c,#ff3f86,#8a4bff)}
+.join{margin:56px 0 18px;background:var(--lav);border-radius:32px;padding:48px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.join h2{margin:0}footer{padding:24px 4px 40px;color:var(--soft);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.bento{grid-template-columns:1fr 1fr}.hero,.mascot{grid-column:span 2}.mascot{aspect-ratio:1}.steps,.chs{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<nav><a class="brand" href="#"><img src="assets/mascot.jpg" alt="">리얼스네이크 스튜디오</a><a class="pill" href="#join">가입하기</a></nav>
+<div class="bento">
+<div class="t hero"><div><span class="tag">AI VIDEO &amp; MUSIC</span><h1>내 노래가<br><span>뮤직비디오</span>가 되는 곳</h1><p>Suno로 만든 노래에 가사 자막을 입히고 쇼츠까지 만들어 유튜브, 인스타그램, 틱톡에 올려줘요. Claude에게 말만 하세요.</p></div><a class="pill" href="#join">Claude에 연결하기 →</a></div>
+<div class="t mascot"><img src="assets/mascot.jpg" alt="헤드폰을 쓴 뱀 캐릭터"><span class="sticker">오늘 뭐 올릴까? 🎧</span></div>
+<div class="t f"><div class="emo" style="background:var(--blue)">♪</div><h3>가라오케 자막</h3><p>가사가 박자에 맞춰 차올라요.</p></div>
+<div class="t f"><div class="emo" style="background:var(--teal)">▯</div><h3>쇼츠 세로 영상</h3><p>9:16을 세이프존에 맞춰서.</p></div>
+<div class="t f"><div class="emo" style="background:var(--pink)">▣</div><h3>썸네일</h3><p>제목 글자까지 한 번에.</p></div>
+<div class="t f"><div class="emo" style="background:var(--deep)">↑</div><h3>확인 후 업로드</h3><p>보고 나서 동의해야 올라가요.</p></div>
+</div>
+<h2>이렇게 써요</h2>
+<div class="steps"><div class="t"><b>1</b><h3>Suno로 노래 만들기</h3><p>노래와 장면 영상을 준비해요.</p></div><div class="t"><b>2</b><h3>Claude에게 부탁</h3><p>"릴스용으로 가사 넣어서 만들어줘"</p></div><div class="t"><b>3</b><h3>보고 올리기</h3><p>미리보기 확인 후 채널에 업로드.</p></div></div>
+<h2>채널 구경하기</h2>
+<div class="chs"><a class="ch yt" href="#">YouTube ↗<small>뮤직비디오 풀버전</small></a><a class="ch tt" href="#">TikTok ↗<small>짧은 하이라이트</small></a><a class="ch ig" href="#">Instagram ↗<small>릴스와 비하인드</small></a></div>
+<div class="join" id="join"><h2>지금 바로 시작해요</h2><a class="pill" href="#">가입하고 연결하기 →</a></div>
+<footer><span>© 2026 RealsnakeStudio</span><span>문의 hello@example.com</span></footer>
+</div></body></html>

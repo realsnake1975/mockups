@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIS OF LIFE · 시안 B 에디토리얼</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;800&display=swap">
+<style>
+:root{--paper:#F4F1EA;--ink:#0E1A2B;--sub:#5B6576;--rule:#D9D3C6;--red:#E8394A;--blue:#2F6BEA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Noto Serif KR",serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:2px solid var(--ink)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.08em;font-size:14px}
+.brand svg{width:30px;height:30px}
+header nav{display:flex;gap:28px;font-size:14px}
+header nav a.start{font-weight:700;border-bottom:2px solid var(--red)}
+.issue{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);padding:10px 0;border-bottom:1px solid var(--rule);letter-spacing:.06em}
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:40px;padding:64px 0 72px;align-items:end;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:clamp(44px,7.2vw,104px);line-height:1.05;font-weight:800;letter-spacing:-.035em}
+.hero h1 span{color:var(--red)}
+.hero .side p{font-size:18px;color:var(--sub);margin-bottom:28px}
+.mark{width:100%;max-width:340px;aspect-ratio:1;margin-bottom:28px;background:var(--ink);border-radius:4px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:14px 22px;font-weight:700;font-size:15px;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--paper)}
+.ph{outline:1px dashed #C77700;outline-offset:3px}
+/* features: editorial list */
+.sec{padding:80px 0;border-bottom:1px solid var(--rule)}
+.label{font-size:12px;letter-spacing:.14em;color:var(--red);font-weight:700;margin-bottom:16px}
+.sec h2{font-size:clamp(30px,4vw,52px);line-height:1.15;font-weight:800;letter-spacing:-.02em;max-width:16em}
+.list{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.item{display:grid;grid-template-columns:72px 1fr;padding:26px 0;border-top:1px solid var(--ink)}
+.item .n{font-size:36px;font-weight:800;line-height:1;color:var(--rule)}
+.item h3{font-size:20px;margin-bottom:6px}
+.item p{color:var(--sub);font-size:15px}
+/* how: 3 columns */
+.cols{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.col{padding:28px 28px 8px 0}
+.col+.col{padding-left:28px;border-left:1px solid var(--rule)}
+.col h3{font-size:26px;font-weight:800;margin-bottom:4px}
+.col .for{font-size:13px;color:var(--sub);margin-bottom:20px}
+.col ol{padding-left:18px}.col li{margin-bottom:12px;font-size:15px}
+.col code{display:block;margin-top:14px;background:var(--ink);color:#E9EEF6;padding:12px 14px;font-size:12.5px;word-break:break-all}
+.pull{padding:72px 0;text-align:center;border-bottom:1px solid var(--rule)}
+.pull blockquote{font-size:clamp(24px,3vw,38px);font-weight:500;max-width:22em;margin:0 auto;line-height:1.45}
+.pull cite{display:block;margin-top:16px;font-style:normal;font-size:13px;color:var(--sub)}
+.contact{padding:80px 0;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact .big{font-size:clamp(26px,3.4vw,44px);font-weight:800;border-bottom:3px solid var(--red);display:inline-block;margin-top:8px}
+.contact ul{list-style:none}.contact li{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding:14px 0}
+.contact li span{color:var(--sub)}
+footer{border-top:2px solid var(--ink);padding:24px 0 48px;font-size:12px;color:var(--sub);display:flex;justify-content:space-between;gap:24px}
+@media (max-width:900px){
+ header nav a:not(.start){display:none}
+ .hero,.list,.contact{grid-template-columns:1fr}
+ .mark{max-width:200px}
+ .cols{grid-template-columns:1fr}
+ .col+.col{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+ footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <a class="brand" href="#"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="60" fill="#0E1A2B"/><g transform="translate(-14 4)"><path d="M165 130 V382" stroke="#F1F5FB" stroke-width="54" stroke-linecap="round"/><path d="M350 135 C300 170 240 210 215 250 C240 290 300 330 365 378" fill="none" stroke="#FF4757" stroke-width="46" stroke-linecap="round"/><ellipse cx="356" cy="130" rx="36" ry="27" fill="#FF4757" transform="rotate(-35 356 130)"/><circle cx="350" cy="120" r="6.5" fill="#0E1A2B"/><rect x="396" y="248" width="28" height="76" rx="5" fill="#3D7BFF"/><path d="M410 226 V346" stroke="#3D7BFF" stroke-width="6"/></g></svg>KIS OF LIFE</a>
+  <nav><a href="#features">기능</a><a href="#how">사용 방법</a><a href="#contact">문의</a><a class="start ph" href="#">시작하기</a></nav>
+ </header>
+ <div class="issue"><span>국내 · 미국 주식 대시보드</span><span>WEB · ANDROID · CLAUDE</span></div>
+
+ <div class="hero">
+  <h1 class="serif">주식 앱을<br>여러 개 켜는<br>대신, <span>하나.</span></h1>
+  <div class="side">
+   <div class="mark"><svg viewBox="0 0 512 512" width="100%" height="100%"><g transform="translate(-14 4)"><path d="M165 130 V382" stroke="#F1F5FB" stroke-width="54" stroke-linecap="round"/><path d="M350 135 C300 170 240 210 215 250 C240 290 300 330 365 378" fill="none" stroke="#FF4757" stroke-width="46" stroke-linecap="round"/><path d="M382 112 l20 -12 m-20 12 l22 2" stroke="#FF4757" stroke-width="6" stroke-linecap="round"/><ellipse cx="356" cy="130" rx="36" ry="27" fill="#FF4757" transform="rotate(-35 356 130)"/><circle cx="350" cy="120" r="6.5" fill="#0E1A2B"/><path d="M410 226 V346" stroke="#3D7BFF" stroke-width="6" stroke-linecap="round"/><rect x="396" y="248" width="28" height="76" rx="5" fill="#3D7BFF"/></g></svg></div>
+   <p>KIS OF LIFE는 내 한국투자증권 계정에 연결해 국내·미국 시세, 잔고, 알림, 조건 주문을 한곳에서 다루는 대시보드예요.</p>
+   <div class="btns"><a class="btn p ph" href="#">Google·GitHub로 시작하기</a><a class="btn" href="#how">사용 방법</a></div>
+  </div>
+ </div>
+
+ <section class="sec" id="features">
+  <div class="label">WHAT IT DOES</div>
+  <h2 class="serif">매일 확인하던 것들을 한 페이지에 모았어요</h2>
+  <div class="list">
+   <div class="item"><div class="n serif">01</div><div><h3>시장 현황</h3><p>코스피·코스닥과 미국 지수, 원/달러 환율, 금 시세. 장이 열린 시장을 먼저 보여줘요.</p></div></div>
+   <div class="item"><div class="n serif">02</div><div><h3>오늘의 시장</h3><p>상승·하락 상위 종목, 강한 업종과 약한 업종, 시황과 공시 제목, 증권사 투자의견.</p></div></div>
+   <div class="item"><div class="n serif">03</div><div><h3>관심 종목과 목표가 알림</h3><p>국내·미국 종목을 담아 두고, 정한 가격에 닿으면 앱으로 알려줘요.</p></div></div>
+   <div class="item"><div class="n serif">04</div><div><h3>내 계좌</h3><p>국내·미국 보유 종목과 주문 내역. KIS 앱에서 낸 주문도 함께 보여요.</p></div></div>
+   <div class="item"><div class="n serif">05</div><div><h3>확인하고 주문</h3><p>예상 수량과 금액을 먼저 보고, 확인해야만 주문이 나가요.</p></div></div>
+   <div class="item"><div class="n serif">06</div><div><h3>조건 자동매매</h3><p>규칙을 정하고 종목마다 끄기·모의·실전과 한도를 따로 정해요.</p></div></div>
+  </div>
+ </section>
+
+ <section class="sec" id="how">
+  <div class="label">HOW TO USE</div>
+  <h2 class="serif">세 가지 방법, 하나의 계정</h2>
+  <div class="cols">
+   <div class="col"><h3>웹</h3><div class="for">PC에서 넓게 볼 때</div><ol><li>Google 또는 GitHub로 로그인</li><li>API 설정에서 KIS 앱 키·시크릿·계좌번호 등록</li><li>관심 종목을 담고 알림 설정</li></ol></div>
+   <div class="col"><h3>안드로이드 앱</h3><div class="for">밖에서 알림 받을 때</div><ol><li class="ph">앱 설치 [배포 링크 확인 필요]</li><li>웹과 같은 계정으로 로그인</li><li>목표가 도달, 체결 소식을 푸시로 받기</li></ol></div>
+   <div class="col"><h3>Claude</h3><div class="for">대화로 묻고 정리할 때</div><ol><li>Claude 설정에서 커스텀 커넥터 추가</li><li>로그인 후 Claude가 읽을 항목 확인</li><li>주문은 API 설정에서 따로 허용할 때만</li></ol><code class="ph">https://[서비스 주소]/mcp</code></div>
+  </div>
+ </section>
+
+ <div class="pull"><blockquote class="serif">“모든 조회와 주문은 내가 등록한 키로만. 앱 키와 시크릿은 암호화해 저장해요.”</blockquote><cite>KIS OF LIFE의 원칙</cite></div>
+
+ <section class="contact" id="contact">
+  <div><div class="label">CONTACT</div><a class="big serif ph" href="#">[이메일 확인 필요]</a></div>
+  <ul><li class="ph">GitHub <span>[링크 확인 필요]</span></li><li>만든 곳 <span>RealSnakeStudio</span></li><li>KIS Open API 포털 <span>apiportal.koreainvestment.com</span></li></ul>
+ </section>
+
+ <footer><span>시세와 정보는 참고용이며, 투자 판단과 결과의 책임은 이용자 본인에게 있어요.</span><span>© RealSnakeStudio</span></footer>
+</div>
+</body>
+</html>
