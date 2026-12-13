@@ -6,6 +6,8 @@ window.KIS_SITE = {
   signupUrl: "https://jkw-mac-server.tail139a94.ts.net/",   // 가입·로그인 페이지 주소, 예: https://example.com/
   serviceUrl: "https://jkw-mac-server.tail139a94.ts.net",  // 서비스 주소(끝에 / 없이). Claude 커넥터 주소는 이 주소 + /mcp 로 만들어져요.
   appUrl: "",      // 안드로이드 앱 받는 곳 (플레이 스토어 또는 APK 주소)
-  email: "",       // 문의 이메일
-  githubUrl: ""    // GitHub 주소 (넣지 않으면 숨겨요)
+  appComingSoon: true, // 앱 주소가 없을 때 "출시 준비 중"으로 보여줘요
+  email: "realsnake1975@gmail.com", // 문의 이메일
+  githubUrl: "",   // GitHub 주소 (넣지 않으면 숨겨요)
+  privacyUrl: "https://jkw-mac-server.tail139a94.ts.net/privacy.html" // 개인정보 처리방침
 };

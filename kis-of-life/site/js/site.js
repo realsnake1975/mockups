@@ -10,7 +10,8 @@
     signup: cfg.signupUrl,
     app: cfg.appUrl,
     email: cfg.email ? 'mailto:' + cfg.email : '',
-    github: cfg.githubUrl
+    github: cfg.githubUrl,
+    privacy: cfg.privacyUrl
   };
   const texts = {
     mcp: mcp,
@@ -25,12 +26,16 @@
       if (/^https?:/.test(url) && !url.includes(location.host)) { a.rel = 'noopener'; }
       return;
     }
+    if (a.dataset.link === 'app' && cfg.appComingSoon) {
+      (a.closest('p') || a).remove(); return;
+    }
     if (!cfg.preview) { (a.closest('li') || a).hidden = true; return; }
     a.dataset.pending = '';
     a.setAttribute('aria-disabled', 'true');
     a.title = '주소 준비 중이에요';
     a.addEventListener('click', e => { e.preventDefault(); toast('이 링크는 주소를 준비 중이에요.'); });
   });
+  if (cfg.appComingSoon && !cfg.appUrl) $$('[data-soon]').forEach(el => (el.hidden = false));
   $$('[data-text]').forEach(el => {
     const v = texts[el.dataset.text];
     if (v) el.textContent = v;
