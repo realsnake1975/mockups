@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RealsnakeStudio · Suno 노래를 채널에 올릴 영상으로</title>
+<meta name="description" content="Suno로 만든 노래에 가사 자막을 입히고, 유튜브·쇼츠·릴스·틱톡용 영상과 썸네일을 만들어 올리는 일을 Claude와 대화로 해요. 업로드는 언제나 미리보기 뒤 내가 확인해야 나가요.">
+<meta property="og:title" content="RealsnakeStudio">
+<meta property="og:description" content="Suno 노래 한 곡을 세 채널에 올릴 영상으로. Claude에게 말로 부탁하세요.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#fff8f9">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+<script>try{const t=localStorage.getItem('rs-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.7A4.7 4.7 0 0 1 16.6 2Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 2c-2.7 0-3 0-4.1.1C4 2.3 2.3 4 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.9 1.9 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.9-.2 5.6-1.9 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1C21.7 4 20 2.3 16.1 2.1 15 2 14.7 2 12 2Zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
+</svg>
+
+<header class="top" data-header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="img/rs-logo.png" alt="" width="30" height="30">RealsnakeStudio</a>
+    <nav class="menu" id="menu" aria-label="주요 메뉴">
+      <a href="#flow">대화 예시</a><a href="#features">하는 일</a><a href="#connect">연결 방법</a><a href="#channels">채널</a><a href="#contact">문의</a>
+    </nav>
+    <div class="nav-end">
+      <button class="pill" type="button" data-theme-toggle aria-pressed="false">어둡게</button>
+      <a class="btn-action btn-sm" data-link="signup" href="#connect">가입하기</a>
+      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" data-menu-btn><span class="sr-only">메뉴 열기</span><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Suno 노래 한 곡을 세 채널에 올릴 영상으로 편집해요</h1>
+    <p>가사 자막, 쇼츠 세로 영상, 썸네일, 규격 확인, 업로드까지. 편집 프로그램을 열지 않고 Claude에게 말로 부탁하면 RealsnakeStudio가 해요. 업로드는 언제나 미리보기를 보여준 뒤 내가 확인해야 올라가요.</p>
+    <div class="cta"><a class="btn-action" data-link="signup" href="#connect">가입하고 Claude에 연결하기</a><a class="btn-line" href="#flow">대화 예시 보기</a></div>
+  </div>
+  <figure class="editor" aria-label="편집 화면 예시: 한 곡을 16:9와 9:16으로 만들고 트랙별로 정리한 모습">
+    <div class="monitors">
+      <div class="mon wide"><span class="tag">16:9 유튜브</span><img src="img/banner-logo.jpg" alt="" width="1160" height="570"><span class="cap">비 오는 밤에 너를 불러</span></div>
+      <div class="mon tall"><span class="tag">9:16</span><img src="img/mascot.jpg" alt="" width="720" height="720"><span class="cap">비 오는 밤에 너를 불러</span></div>
+    </div>
+    <div class="tl" aria-hidden="true">
+      <span></span><div class="ruler tnum"><span>00:00</span><span>00:45</span><span>01:30</span><span>02:15</span><span>03:00</span></div>
+      <span class="name">영상</span><div class="lane"><span class="clip c-vid" style="left:0;width:34%">인트로 장면</span><span class="clip c-vid" style="left:35%;width:40%">후렴 장면</span><span class="clip c-vid" style="left:76%;width:24%">아웃트로</span></div>
+      <span class="name">가사</span><div class="lane"><span class="clip c-lyr" style="left:8%;width:22%">1절</span><span class="clip c-lyr" style="left:36%;width:30%">비 오는 밤에</span><span class="clip c-lyr" style="left:68%;width:20%">2절</span></div>
+      <span class="name">음악</span><div class="lane"><span class="clip c-aud" style="left:0;width:100%">Suno 원곡, 음량 -14 LUFS로 맞춤</span></div>
+      <span class="name">썸네일</span><div class="lane"><span class="clip c-thumb" style="left:36%;width:14%">표지 컷</span></div>
+      <i class="playhead" data-playhead></i>
+    </div>
+    <div class="status" data-status><span class="chip ok">유튜브 규격 통과</span><span class="chip ok">릴스 규격 통과</span><span class="chip warn">틱톡은 앱에서 캡션 입력</span></div>
+  </figure>
+</section>
+</div>
+
+<section class="demo" aria-labelledby="demo-title">
+  <div class="wrap demo-in">
+    <div>
+      <h2 id="demo-title">말로 부탁하면 이렇게 진행돼요</h2>
+      <p class="lead">세로 영상을 만들어 달라고 하면 Claude가 무엇을 만들지 먼저 정리하고, 다 만든 뒤에는 올릴 내용을 보여주고 확인을 받아요. 영상 속 곡과 숫자는 예시예요.</p>
+    </div>
+    <figure class="video">
+      <video id="demo" src="media/chat-demo.mp4" poster="media/chat-demo-poster.jpg" muted loop playsinline preload="metadata" width="1080" height="1080" aria-describedby="demo-desc"></video>
+      <button class="video-btn" type="button" id="demoToggle" aria-label="영상 재생"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+      <figcaption class="sr-only" id="demo-desc">대화 예시 영상. 방금 만든 Suno 노래로 틱톡과 릴스용 세로 영상을 가사 자막과 함께 만들고, 업로드 미리보기를 확인한 뒤 올리는 장면이에요.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="flow" id="flow" aria-labelledby="flow-title">
+  <h2 id="flow-title">곡 하나가 채널에 올라가기까지</h2>
+  <p class="lead">Suno로 노래를 만든 뒤부터 업로드까지, 단계마다 이렇게 말하면 돼요. 대화 속 곡 제목과 숫자는 이해를 돕는 예시예요.</p>
+
+  <article class="step">
+    <div class="desc"><span class="no tnum">1</span><h3>Suno로 노래 만들기</h3><p>노래는 내 Suno 계정으로 만들어요. Claude에 Suno 커넥터도 연결해 두면 대화 안에서 바로 만들 수 있어요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>Suno 노래 만들기</li><li>생성 기다리기</li></ul></div>
+    <div class="chat" aria-label="대화 예시">
+      <span class="who">나</span><p class="msg me">비 오는 밤 분위기 시티팝 하나 만들어줘. 제목은 '비 오는 밤에'.</p>
+      <span class="call">Suno 노래 만들기</span>
+      <p class="msg ai">두 가지 버전이 나왔어요. 1번은 템포가 조금 빠르고, 2번은 보컬이 더 부드러워요. 들어보시고 하나 골라 주세요.</p>
+      <span class="who">나</span><p class="msg me">2번으로 하자.</p>
+    </div>
+  </article>
+
+  <article class="step">
+    <div class="desc"><span class="no tnum">2</span><h3>장면 영상 가져오기</h3><p>Suno에서 장면을 이어 붙인 16:9 영상을 만들고, RealsnakeStudio로 가져와 편집을 시작해요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>Suno 영상 조립</li><li>영상 받기</li><li>파일 가져오기</li></ul></div>
+    <div class="chat" aria-label="대화 예시">
+      <span class="who">나</span><p class="msg me">2번 노래로 뮤직비디오 장면 만들어서 가져와줘.</p>
+      <span class="call">Suno 영상 조립 → 파일 가져오기</span>
+      <p class="msg ai">3분 12초짜리 16:9 영상을 가져왔어요. 이제 가사 자막을 넣고 플랫폼별로 만들 수 있어요.</p>
+    </div>
+  </article>
+
+  <article class="step">
+    <div class="desc"><span class="no tnum">3</span><h3>박자에 맞춘 가사 자막</h3><p>Suno가 알려주는 단어별 타이밍으로 자막을 만들어요. 불리는 단어가 차오르는 가라오케 자막도 돼요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>가사 타이밍</li><li>자막 만들기</li></ul></div>
+    <div class="chat" aria-label="대화 예시">
+      <span class="who">나</span><p class="msg me">가사 자막 넣어줘. 부르는 단어가 차오르게.</p>
+      <span class="call">가사 타이밍 → 자막 만들기</span>
+      <p class="msg ai">가사 42줄을 박자에 맞춰 자막으로 만들었어요. 가라오케 효과로 넣을게요.</p>
+    </div>
+  </article>
+
+  <article class="step">
+    <div class="desc"><span class="no tnum">4</span><h3>쇼츠·릴스·틱톡용 세로 영상</h3><p>무엇을 만들지 먼저 정리해서 보여줘요. 세로 영상은 앱 버튼이 덮는 자리를 피해 가사를 두고, 어디가 가려지는지 그림으로도 확인할 수 있어요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>영상 만들기</li><li>세이프존 확인</li><li>진행 상황</li></ul></div>
+    <div class="chat" aria-label="대화 예시">
+      <span class="who">나</span><p class="msg me">후렴 30초로 틱톡이랑 릴스용 세로 영상 만들어줘.</p>
+      <div class="msg ai">이렇게 만들까요?
+        <dl class="rows tnum"><div><dt>비율</dt><dd>9:16 세로</dd></div><div><dt>구간</dt><dd>00:48부터 30초, 후렴</dd></div><div><dt>가사</dt><dd>가라오케, 세 앱 세이프존 안</dd></div><div><dt>음량</dt><dd>-14 LUFS</dd></div></dl></div>
+      <span class="who">나</span><p class="msg me">응, 만들어줘.</p>
+      <span class="call">영상 만들기 → 세이프존 확인</span>
+      <p class="msg ai">다 만들었어요. 가사가 오른쪽 버튼과 아래 캡션 자리에 겹치지 않는 것도 확인했어요.</p>
+    </div>
+  </article>
+
+  <article class="step">
+    <div class="desc"><span class="no tnum">5</span><h3>썸네일과 규격 확인</h3><p>유튜브 썸네일을 만들고, 올리기 전에 길이·해상도·음량이 플랫폼 기준에 맞는지 검사해요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>썸네일 만들기</li><li>규격 검사</li></ul></div>
+    <div class="chat" aria-label="대화 예시">
+      <span class="who">나</span><p class="msg me">유튜브 썸네일 만들고, 세 곳 다 올려도 되는지 확인해줘.</p>
+      <span class="call">썸네일 만들기 → 규격 검사</span>
+      <div class="msg ai">1280×720 썸네일에 제목을 넣었어요. 규격 검사 결과예요.
+        <dl class="rows"><div><dt>유튜브 16:9</dt><dd><span class="badge ok">통과</span></dd></div><div><dt>릴스 9:16</dt><dd><span class="badge ok">통과</span></dd></div><div><dt>틱톡 9:16</dt><dd><span class="badge ok">통과</span></dd></div></dl></div>
+    </div>
+  </article>
+
+  <article class="step">
+    <div class="desc"><span class="no tnum">6</span><h3>확인하고 올리기</h3><p>업로드는 두 단계예요. 어디에 어떻게 올라가는지 먼저 보여주고, 내가 확인해야 올라가요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>업로드 미리보기</li><li>업로드</li><li>올린 영상 목록</li></ul></div>
+    <div class="chat" aria-label="대화 예시">
+      <span class="who">나</span><p class="msg me">세 곳에 다 올려줘.</p>
+      <span class="call">업로드 미리보기</span>
+      <div class="msg ai">올리기 전에 확인해 주세요.
+        <dl class="rows"><div><dt>유튜브</dt><dd><span class="badge info">비공개로 올라가요</span></dd></div><div><dt>인스타그램 릴스</dt><dd><span class="badge warn">바로 공개돼요</span></dd></div><div><dt>틱톡</dt><dd><span class="badge info">앱의 초안함으로 가요</span></dd></div></dl>
+        릴스는 비공개로 올릴 수 없어서 확인하면 바로 공개돼요. 세 곳 모두 올릴까요?</div>
+      <span class="who">나</span><p class="msg me">릴스는 내일 할게. 유튜브랑 틱톡만.</p>
+      <span class="call">업로드</span>
+      <p class="msg ai">유튜브에 비공개로 올렸어요. 틱톡은 초안함에 보냈으니 앱에서 캡션을 붙여 마무리해 주세요.</p>
+    </div>
+  </article>
+</section>
+</div>
+
+<section class="safe" aria-labelledby="safe-title">
+  <div class="wrap">
+    <h2 id="safe-title">대화로 올려도 실수 없게</h2>
+    <div class="safe-grid">
+      <div><h3>업로드는 언제나 두 단계</h3><p>미리보기로 플랫폼, 제목, 공개 범위를 먼저 보여드려요. 확인하기 전에는 아무것도 올라가지 않아요.</p></div>
+      <div><h3>유튜브는 비공개가 기본</h3><p>먼저 비공개로 올라가니 유튜브 스튜디오에서 보고 공개로 바꾸면 돼요.</p></div>
+      <div><h3>릴스는 바로 공개</h3><p>인스타그램은 비공개 업로드가 없어서, 미리보기에서 꼭 따로 알려드려요.</p></div>
+      <div><h3>틱톡은 초안함으로</h3><p>틱톡 앱의 초안함으로 보내요. 캡션은 앱에서 직접 붙여 올려요.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="features" id="features" aria-labelledby="features-title">
+  <div class="sec">
+    <div><h2 id="features-title">노래 다음 단계의 편집을 맡아요</h2><p class="lead">Suno가 노래와 장면을 만들고 나면, 채널에 올리기까지 필요한 일이에요. 색은 편집 화면의 트랙 색과 같아요.</p></div>
+    <div class="tracks">
+      <div class="tr"><i class="t-lyr"></i><div><h3>박자 맞춘 가사 자막</h3><p>단어가 불리는 순간에 맞춰 가사가 채워지는 가라오케 자막.</p></div></div>
+      <div class="tr"><i class="t-vid"></i><div><h3>가로 영상과 세로 영상</h3><p>같은 노래로 16:9 유튜브 영상과 9:16 쇼츠·릴스·틱톡 영상을 함께. 여러 클립 이어 붙이기, 로고와 문구 넣기도 돼요.</p></div></div>
+      <div class="tr"><i class="t-lyr"></i><div><h3>버튼에 안 가리는 가사</h3><p>앱의 좋아요·댓글 버튼과 캡션 자리를 피해 가사를 놓아요.</p></div></div>
+      <div class="tr"><i class="t-thumb"></i><div><h3>썸네일</h3><p>1280×720에 곡 제목 글자를 얹어요.</p></div></div>
+      <div class="tr"><i class="t-aud"></i><div><h3>올리기 전 규격 확인</h3><p>길이, 해상도, 음량(-14 LUFS)을 플랫폼 기준으로 확인해요.</p></div></div>
+      <div class="tr"><i class="t-act"></i><div><h3>확인한 뒤에만 업로드</h3><p>유튜브, 인스타그램 릴스, 틱톡에 올리고 올린 영상 목록도 보여줘요.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="connect" id="connect" aria-labelledby="connect-title">
+  <div class="sec">
+    <div>
+      <h2 id="connect-title">Claude에 연결하는 방법</h2>
+      <p class="lead">Claude 웹, 모바일 앱, 데스크톱 앱 어디서든 같은 커넥터로 써요. 한 번 연결하면 모든 기기에서 보여요.</p>
+      <p class="cta"><a class="btn-action" data-link="signup" href="#">가입하기</a></p>
+    </div>
+    <div>
+      <ol class="howto">
+        <li><h3>가입하기</h3><p>RealsnakeStudio에 가입해요.</p></li>
+        <li><h3>Claude에 커넥터 추가</h3><p>Claude 설정의 커넥터에서 커스텀 커넥터를 추가하고 아래 주소를 넣어요.</p>
+          <div class="code"><code data-text="mcp">주소 준비 중</code><button class="pill" type="button" data-copy="mcp">복사</button></div></li>
+        <li><h3>채널 계정 연결</h3><p>“유튜브 연결해줘”라고 하면 Claude가 연결 링크를 줘요. 인스타그램, 틱톡도 같아요.</p></li>
+        <li><h3>Suno 커넥터도 함께</h3><p>Suno 커넥터를 같이 연결해 두면 노래 만들기부터 업로드까지 한 대화에서 끝나요.</p></li>
+      </ol>
+      <details class="cli">
+        <summary>Claude Code에서 쓰기</summary>
+        <p>터미널에서 아래 명령을 한 번 실행해요.</p>
+        <div class="code"><code data-text="mcpCli">주소 준비 중</code><button class="pill" type="button" data-copy="mcpCli">복사</button></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="channels" id="channels" aria-labelledby="channels-title">
+  <div class="sec">
+    <div><h2 id="channels-title">채널에서 만나요</h2><p class="lead">RealsnakeStudio로 만든 뮤직비디오를 올리고 있어요.</p></div>
+    <ul class="chs">
+      <li><a data-link="youtube" href="#" target="_blank"><svg aria-hidden="true"><use href="#i-yt"/></svg><b>YouTube</b><span>뮤직비디오 전체 곡</span></a></li>
+      <li><a data-link="tiktok" href="#" target="_blank"><svg aria-hidden="true"><use href="#i-tt"/></svg><b>TikTok</b><span>후렴 하이라이트</span></a></li>
+      <li><a data-link="instagram" href="#" target="_blank"><svg aria-hidden="true"><use href="#i-ig"/></svg><b>Instagram</b><span>릴스와 만드는 과정</span></a></li>
+    </ul>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec">
+      <div><h2>문의</h2><p class="lead">써 보다 막히는 곳이나 원하는 기능이 있으면 알려주세요.</p></div>
+      <ul class="contact-list">
+        <li><a data-link="email" href="#"><svg aria-hidden="true"><use href="#i-mail"/></svg><span data-text="emailLabel">이메일 준비 중</span></a></li>
+      </ul>
+    </div>
+    <p class="fine">RealsnakeStudio는 Claude의 커넥터로 동작해요. 노래와 장면은 내 Suno 계정으로 만들고, 업로드는 내가 연결한 유튜브·인스타그램·틱톡 계정으로 올라가요. © 2026 RealsnakeStudio</p>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
