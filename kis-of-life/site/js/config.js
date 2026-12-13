@@ -3,8 +3,8 @@
 // preview: false → 준비 중 링크는 화면에서 숨겨요. 실제로 공개할 때 false로 바꿔요.
 window.KIS_SITE = {
   preview: true,
-  signupUrl: "",   // 가입·로그인 페이지 주소, 예: https://example.com/
-  serviceUrl: "",  // 서비스 주소(끝에 / 없이). Claude 커넥터 주소는 이 주소 + /mcp 로 만들어져요.
+  signupUrl: "https://jkw-mac-server.tail139a94.ts.net/",   // 가입·로그인 페이지 주소, 예: https://example.com/
+  serviceUrl: "https://jkw-mac-server.tail139a94.ts.net",  // 서비스 주소(끝에 / 없이). Claude 커넥터 주소는 이 주소 + /mcp 로 만들어져요.
   appUrl: "",      // 안드로이드 앱 받는 곳 (플레이 스토어 또는 APK 주소)
   email: "",       // 문의 이메일
   githubUrl: ""    // GitHub 주소 (넣지 않으면 숨겨요)
