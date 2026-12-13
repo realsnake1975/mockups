@@ -23,6 +23,9 @@ h3{font-size:19px;line-height:1.45;font-weight:700}
 .btn-sm{min-height:40px;padding:0 16px;font-size:15px}
 .pill{background:var(--color-surface);border:1px solid var(--color-border);color:var(--color-text);border-radius:999px;min-height:40px;padding:0 16px;font:inherit;font-size:14px;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
 .pill:hover{background:var(--color-border)}
+/* 가입 준비 중: 누를 수 없는 상태 표시 (상태색 info) */
+.soon{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:8px;background:var(--color-info-bg);color:var(--color-info);font-weight:700}
+.soon-sm{min-height:40px;font-size:15px}
 [data-pending]{outline:1.5px dashed var(--color-warning);outline-offset:3px}
 
 /* header */
@@ -152,7 +155,7 @@ h3{font-size:19px;line-height:1.45;font-weight:700}
   .menu{position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--color-bg);border-bottom:1px solid var(--color-border);padding:8px 28px 16px;opacity:0;transform:translateY(-4px);pointer-events:none;visibility:hidden;transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out),visibility 0s linear var(--dur-base)}
   .menu a{padding:12px 0;border-bottom:1px solid var(--color-border)}
   .menu.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
-  .nav-end .btn-sm{display:none}
+  .nav-end .btn-sm,.nav-end .soon{display:none}
 }
 @media (max-width:560px){
   .wrap{padding:0 18px}
