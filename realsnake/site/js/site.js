@@ -12,6 +12,12 @@
   $$('[data-link]').forEach(a => {
     const url = links[a.dataset.link];
     if (url) { a.href = url; if (/^https?:/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; } return; }
+    if (a.dataset.link === 'signup' && cfg.signupComingSoon) {
+      const soon = document.createElement('span');
+      soon.className = 'soon' + (a.classList.contains('btn-sm') ? ' soon-sm' : '');
+      soon.textContent = '가입 준비 중';
+      a.replaceWith(soon); return;
+    }
     if (!cfg.preview) { (a.closest('li') || a).hidden = true; return; }
     a.dataset.pending = ''; a.setAttribute('aria-disabled', 'true'); a.removeAttribute('target');
     a.title = '주소 준비 중이에요';
