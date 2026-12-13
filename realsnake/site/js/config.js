@@ -7,7 +7,7 @@ window.RS_SITE = {
   signupComingSoon: true,
   serviceUrl: "https://jkw-studio.tail139a94.ts.net", // 서비스 주소(끝에 / 없이). 커넥터 주소는 이 주소 + /mcp
   youtubeUrl: "https://www.youtube.com/@RealsnakeStudio",
-  tiktokUrl: "",            // 틱톡 주소를 받으면 넣어요. 비어 있으면 숨겨요.
+  tiktokUrl: "https://www.tiktok.com/@user3706198366137",
   instagramUrl: "https://www.instagram.com/realsnake.studio/",
   email: "realsnake1975@gmail.com"
 };
