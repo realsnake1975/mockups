@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIS OF LIFE · 시안 C 기다리는 뱀</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Direction C: the logo's snake is the idea. A snake waits still and strikes at the right moment,
+   which is what alerts and condition orders do. One red line leaves the logo and runs down the page,
+   stopping at each way to connect (web, app, Claude). Black Han Sans display + Noto Sans KR body. */
+body{background:var(--color-bg);color:var(--color-text);font-family:"Noto Sans KR",sans-serif;line-height:1.7;overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.disp{font-family:"Black Han Sans",sans-serif;font-weight:400;letter-spacing:-.01em}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font-family:"Black Han Sans",sans-serif;font-size:20px;text-decoration:none}
+header nav{display:flex;gap:24px;align-items:center;font-size:15px}
+header nav a{text-decoration:none;color:var(--color-text-muted)}
+header nav .btn-action{color:var(--color-on-primary);padding:9px 18px;border-radius:8px;font-size:14px}
+
+.hero{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;padding:48px 0 32px}
+.logo{width:300px;height:300px;border-radius:40px;background:var(--navy-950)}
+.hero h1{font-size:clamp(40px,6.4vw,84px);line-height:1.08}
+.hero p{font-size:18px;color:var(--color-text-muted);margin-top:22px;max-width:30em}
+.hero .row{display:flex;gap:16px;align-items:center;margin-top:32px;flex-wrap:wrap}
+.hero .btn-action{padding:15px 24px;border-radius:10px;font-size:16px}
+.hero .row a.plain{font-weight:700;text-underline-offset:4px}
+
+/* the snake line */
+.trail{position:relative}
+#snake{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
+#snake path{fill:none;stroke:var(--red-500);stroke-width:14;stroke-linecap:round}
+
+.waits{padding:96px 0 40px;display:grid;grid-template-columns:300px 1fr;gap:56px}
+.waits h2{font-size:clamp(30px,3.6vw,46px);line-height:1.15;margin-bottom:28px}
+.waitlist{list-style:none}
+.waitlist li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--color-border)}
+.waitlist li:first-child{border-top:1px solid var(--color-border)}
+.waitlist b{font-size:18px}
+.waitlist p{color:var(--color-text-muted)}
+.waitlist .modes{display:flex;gap:6px;margin-top:8px}
+.see{margin-top:32px;color:var(--color-text-muted);font-size:15px}
+.see b{color:var(--color-text)}
+
+.stops{padding:64px 0 96px}
+.stops h2{font-size:clamp(30px,3.6vw,46px);margin-left:356px;margin-bottom:24px}
+.stop{display:grid;grid-template-columns:300px 1fr;gap:56px;padding:40px 0;align-items:start}
+.stop .dot{justify-self:center;width:34px;height:34px;border-radius:50%;background:var(--color-bg);border:6px solid var(--red-500);position:relative;z-index:1;margin-top:6px}
+.stop h3{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:34px;line-height:1.2}
+.stop .when{color:var(--color-text-muted);margin-bottom:14px}
+.stop ol{padding-left:20px;max-width:34em}.stop li{margin-bottom:8px}
+.stop code{display:inline-block;margin-top:10px;background:var(--navy-950);color:var(--navy-50);padding:10px 14px;border-radius:8px;font-size:13px}
+
+.contact{background:var(--navy-950);color:var(--navy-50);padding:80px 0 40px}
+.contact .grid{display:grid;grid-template-columns:300px 1fr;gap:56px}
+.contact h2{font-size:clamp(30px,3.6vw,46px)}
+.contact ul{list-style:none}
+.contact li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #26375A}
+.contact li span:last-child{color:#9AA6B8}
+.contact .ph{outline-color:#F2A93B}
+.contact footer{margin-top:64px;font-size:13px;color:#9AA6B8}
+
+@media (max-width:900px){
+  header nav a:not(.btn-action){display:none}
+  .hero,.waits,.stop,.contact .grid{grid-template-columns:1fr;gap:28px}
+  .logo{width:160px;height:160px;border-radius:28px}
+  .waitlist li{grid-template-columns:1fr;gap:4px}
+  .stops h2{margin-left:0}
+  .stop{grid-template-columns:48px 1fr;gap:16px}
+  #snake{display:none}
+  .stop .dot{width:24px;height:24px;border-width:5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="brand" href="#">KIS OF LIFE</a><nav><a href="#waits">기능</a><a href="#stops">사용 방법</a><a href="#contact">문의</a><a class="btn-action ph" href="#">가입하기</a></nav></header>
+</div>
+
+<div class="trail" id="trail">
+  <svg id="snake" aria-hidden="true"><path id="snakePath" d=""/></svg>
+  <div class="wrap">
+    <div class="hero">
+      <div class="logo" id="logo"><svg viewBox="0 0 512 512" width="100%" height="100%" aria-label="KIS OF LIFE 로고"><g transform="translate(-14 4)"><path d="M165 130V382" stroke="#F1F5FB" stroke-width="54" stroke-linecap="round"/><path d="M350 135C300 170 240 210 215 250C240 290 300 330 365 378" fill="none" stroke="#FF4757" stroke-width="46" stroke-linecap="round"/><path d="M382 112l20-12m-20 12l22 2" stroke="#FF4757" stroke-width="6" stroke-linecap="round"/><ellipse cx="356" cy="130" rx="36" ry="27" fill="#FF4757" transform="rotate(-35 356 130)"/><circle cx="350" cy="120" r="6.5" fill="#0E1A2B"/><path d="M410 226V346" stroke="#3D7BFF" stroke-width="6" stroke-linecap="round"/><rect x="396" y="248" width="28" height="76" rx="5" fill="#3D7BFF"/></g></svg></div>
+      <div>
+        <h1 class="disp">조용히 기다렸다가<br>정한 가격에 움직여요</h1>
+        <p>KIS OF LIFE는 내 한국투자증권 계좌로 국내·미국 시세를 지켜보다가, 목표가에 닿으면 알려주고 조건이 맞으면 정해 둔 대로 주문해요.</p>
+        <div class="row"><a class="btn-action ph" href="#">Google·GitHub로 가입하기</a><a class="plain" href="#stops">연결 방법 보기</a></div>
+      </div>
+    </div>
+
+    <div class="waits" id="waits">
+      <span aria-hidden="true"></span>
+      <div>
+        <h2 class="disp">기다리는 일은 맡겨 두세요</h2>
+        <ul class="waitlist">
+          <li><b>목표가 알림</b><p>관심 종목이 정한 가격에 닿으면 앱 푸시가 오고, 누르면 주문 화면이 열려요.</p></li>
+          <li><b>조건 자동매매</b><div><p>규칙을 걸어 두면 조건이 맞을 때 주문해요. 종목마다 모드와 한도를 따로 정해요.</p><div class="modes"><span class="mode off">끄기</span><span class="mode dry">모의</span><span class="mode live">실전</span></div></div></li>
+          <li><b>확인하고 주문</b><p>직접 주문할 때는 예상 수량과 금액을 먼저 보고, 확인해야만 나가요.</p></li>
+          <li><b>체결 알림</b><p>주문이 체결되거나 실패하면 바로 알려줘요.</p></li>
+        </ul>
+        <p class="see">기다리는 동안에는 <b>코스피·코스닥과 미국 지수, 환율, 금 시세, 오늘의 업종, 상승·하락 상위 종목, 내 계좌</b>를 한 화면에서 봐요.</p>
+      </div>
+    </div>
+
+    <div class="stops" id="stops">
+      <h2 class="disp">세 군데로 이어져요</h2>
+      <div class="stop"><span class="dot"></span><div><h3>웹</h3><p class="when">책상에서 넓게 볼 때</p><ol><li>Google 또는 GitHub로 가입해요.</li><li>API 설정에 한국투자증권 앱 키, 시크릿, 계좌번호를 등록해요.</li><li>관심 종목을 담고 알림과 규칙을 켜요.</li></ol></div></div>
+      <div class="stop"><span class="dot"></span><div><h3>안드로이드 앱</h3><p class="when">밖에서 알림 받을 때</p><ol><li class="ph">앱을 설치해요. [배포 방법 확인 필요]</li><li>웹과 같은 계정으로 로그인해요.</li><li>알림을 허용하면 목표가와 체결 소식이 와요.</li></ol></div></div>
+      <div class="stop"><span class="dot"></span><div><h3>Claude</h3><p class="when">대화로 묻고 정리할 때</p><ol><li>Claude 설정에서 커스텀 커넥터를 추가해요.</li><li>로그인하고 Claude가 읽을 항목을 확인해요.</li><li>주문은 API 설정에서 따로 허용한 연결만 할 수 있어요.</li></ol><code class="ph">https://[서비스 주소]/mcp</code></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="contact" id="contact"><div class="wrap">
+  <div class="grid"><h2 class="disp">물어볼 게<br>있으면</h2><ul><li class="ph"><span>이메일</span><span>[확인 필요]</span></li><li class="ph"><span>GitHub</span><span>[확인 필요]</span></li><li><span>만든 곳</span><span>RealsnakeStudio</span></li></ul></div>
+  <footer>KIS OF LIFE는 한국투자증권 Open API를 이용하는 서비스예요. 시세와 정보는 참고용이며, 투자 판단과 그 결과의 책임은 이용자 본인에게 있어요. © RealsnakeStudio</footer>
+</div></div>
+
+<script>
+// Draw one red line from the logo's snake tail down through each stop.
+function draw(){
+  const trail=document.getElementById('trail'),svg=document.getElementById('snake'),path=document.getElementById('snakePath');
+  const t=trail.getBoundingClientRect(),logo=document.getElementById('logo').getBoundingClientRect();
+  svg.setAttribute('height',trail.offsetHeight);svg.style.height=trail.offsetHeight+'px';
+  const pts=[[logo.left-t.left+logo.width*0.69,logo.bottom-t.top-logo.height*0.08]];
+  document.querySelectorAll('.stop .dot').forEach(d=>{const r=d.getBoundingClientRect();pts.push([r.left-t.left+r.width/2,r.top-t.top+r.height/2]);});
+  let d='M'+pts[0][0]+' '+pts[0][1];
+  for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],dy=(y1-y0),sw=(i%2?1:-1)*110;
+    d+=` C${x0+sw} ${y0+dy*0.35} ${x1-sw} ${y1-dy*0.35} ${x1} ${y1}`;}
+  path.setAttribute('d',d);
+}
+addEventListener('load',draw);addEventListener('resize',draw);document.fonts&&document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

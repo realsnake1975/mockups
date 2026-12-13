@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIS OF LIFE · 시안 B 하루 시계</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;600;800&family=Gothic+A1:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Direction B: a Korean investor's day runs on two clocks, KRX by day and New York by night.
+   The hero is a live 24h band in Seoul time with a "now" marker; the page follows the day.
+   Hahmlet (display, sharp variable serif) + Gothic A1 (body). Dark navy theme. */
+body{background:var(--color-bg);color:var(--color-text);font-family:"Gothic A1",sans-serif;line-height:1.7}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.disp{font-family:"Hahmlet",serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:700}
+.brand svg{width:30px;height:30px}
+header nav{display:flex;gap:26px;align-items:center;font-size:15px}
+header nav a{text-decoration:none;color:var(--color-text-muted)}
+header nav .btn-action{color:var(--color-on-primary);padding:9px 16px;border-radius:999px;font-size:14px}
+
+.hero{padding:72px 0 40px}
+.hero h1{font-size:clamp(38px,6vw,76px);font-weight:300;line-height:1.15;letter-spacing:-.02em;max-width:13em}
+.hero h1 strong{font-weight:800}
+.hero p{color:var(--color-text-muted);font-size:18px;max-width:34em;margin-top:24px}
+.cta{display:flex;gap:18px;align-items:center;margin-top:36px;flex-wrap:wrap}
+.cta .btn-action{padding:15px 26px;border-radius:999px;font-size:16px}
+.cta a.plain{color:var(--color-text);font-weight:600;text-underline-offset:4px}
+
+/* 24h band */
+.band{margin:72px 0 24px;position:relative}
+.band .track{position:relative;height:84px;border-radius:10px;background:var(--color-surface);overflow:hidden;border:1px solid var(--color-border)}
+.band .sess{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:0 14px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.band .sess small{font-weight:400;color:var(--color-text-muted)}
+.band .kr{background:var(--color-up-bg);border-left:2px solid var(--color-up);color:var(--color-up)}
+.band .us{background:var(--color-down-bg);border-left:2px solid var(--color-down);color:var(--color-down)}
+.band .now{position:absolute;top:0;bottom:0;width:2px;background:var(--color-text)}
+.band .now span{position:absolute;bottom:6px;left:6px;font-size:12px;font-weight:700;background:var(--color-text);color:var(--color-bg);padding:2px 8px;border-radius:4px;white-space:nowrap}
+.band .ticks{display:flex;justify-content:space-between;color:var(--color-text-muted);font-size:12px;margin-top:8px}
+.band .status{margin-top:18px;font-size:15px;color:var(--color-text-muted)}
+.band .status b{color:var(--color-text)}
+
+/* day timeline */
+section{padding:96px 0}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.lead{color:var(--color-text-muted);margin-top:12px;max-width:34em}
+.day{margin-top:56px;border-left:1px solid var(--color-border);padding-left:0}
+.slot{display:grid;grid-template-columns:150px 1fr;gap:32px;padding:28px 0 28px 28px;position:relative}
+.slot::before{content:"";position:absolute;left:-5px;top:38px;width:9px;height:9px;border-radius:50%;background:var(--color-border-strong)}
+.slot.kr::before{background:var(--color-up)}.slot.us::before{background:var(--color-down)}
+.slot time{font-family:"Hahmlet",serif;font-size:28px;font-weight:600;line-height:1.3}
+.slot time small{display:block;font-family:"Gothic A1",sans-serif;font-size:13px;font-weight:400;color:var(--color-text-muted)}
+.slot h3{font-size:19px;margin-bottom:6px}
+.slot p{color:var(--color-text-muted);max-width:38em}
+.slot .modes{display:flex;gap:6px;margin-top:12px}
+
+/* how to */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid var(--color-border)}
+.way{padding:32px 28px 8px 0}
+.way+.way{padding-left:28px;border-left:1px solid var(--color-border)}
+.way h3{font-family:"Hahmlet",serif;font-size:26px;font-weight:600}
+.way .when{color:var(--color-text-muted);font-size:14px;margin-bottom:18px}
+.way ol{padding-left:20px}
+.way li{margin-bottom:10px}
+.way code{display:block;margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--color-surface);border:1px solid var(--color-border);font-size:13px;word-break:break-all}
+
+.contact{border-top:1px solid var(--color-border);display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact ul{list-style:none}
+.contact li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--color-border)}
+.contact li span:last-child{color:var(--color-text-muted)}
+footer{border-top:1px solid var(--color-border);padding:28px 0 56px;color:var(--color-text-muted);font-size:13px}
+
+@media (max-width:880px){
+  header nav a:not(.btn-action){display:none}
+  .slot{grid-template-columns:1fr;gap:6px}
+  .ways,.contact{grid-template-columns:1fr}
+  .way+.way{padding-left:0;border-left:0;border-top:1px solid var(--color-border)}
+  .band .sess small{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#"><svg viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(-14 4)"><path d="M165 130V382" stroke="#F1F5FB" stroke-width="54" stroke-linecap="round"/><path d="M350 135C300 170 240 210 215 250C240 290 300 330 365 378" fill="none" stroke="#FF4757" stroke-width="46" stroke-linecap="round"/><ellipse cx="356" cy="130" rx="36" ry="27" fill="#FF4757" transform="rotate(-35 356 130)"/><circle cx="350" cy="120" r="6.5" fill="#0E1A2B"/><path d="M410 226V346" stroke="#3D7BFF" stroke-width="6" stroke-linecap="round"/><rect x="396" y="248" width="28" height="76" rx="5" fill="#3D7BFF"/></g></svg>KIS OF LIFE</a>
+    <nav><a href="#day">하루</a><a href="#how">사용 방법</a><a href="#contact">문의</a><a class="btn-action ph" href="#">가입하기</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1 class="disp">낮에는 한국장, 밤에는 미국장.<br><strong>화면은 하나면 돼요.</strong></h1>
+    <p>KIS OF LIFE는 내 한국투자증권 계좌에 연결해 두 시장의 시세, 잔고, 알림, 조건 주문을 하루 내내 같은 곳에서 보여줘요.</p>
+    <div class="cta"><a class="btn-action ph" href="#">Google·GitHub로 가입하기</a><a class="plain" href="#how">연결 방법 보기</a></div>
+
+    <div class="band" aria-label="서울 시간 기준 24시간 시장 시간표">
+      <div class="track" id="track">
+        <div class="sess kr" id="kr">한국 정규장<small>09:00 – 15:30</small></div>
+        <div class="sess us" id="us1">미국 정규장<small id="ust"></small></div>
+        <div class="sess us" id="us2"></div>
+        <div class="now" id="now"><span id="nowt">지금</span></div>
+      </div>
+      <div class="ticks tnum"><span>00시</span><span>06시</span><span>12시</span><span>18시</span><span>24시</span></div>
+      <p class="status" id="status">서울 시간 기준이에요.</p>
+    </div>
+  </div>
+</div>
+
+<section id="day"><div class="wrap">
+  <h2 class="disp">KIS OF LIFE의 하루</h2>
+  <p class="lead">시간대마다 필요한 화면이 먼저 나와요. 장이 닫힌 밤과 주말에는 한국 시세를 따로 부르지 않아요.</p>
+  <div class="day">
+    <div class="slot"><time class="tnum">08:30<small>장 시작 전</small></time><div><h3>시장 현황 확인</h3><p>지난밤 미국 지수 마감, 원/달러 환율, 금 시세, 해외 속보 제목을 한 화면에서 훑어요.</p></div></div>
+    <div class="slot kr"><time class="tnum">09:00<small>한국 정규장</small></time><div><h3>관심 종목 1분마다 갱신</h3><p>오늘 강한 업종과 약한 업종, 상승·하락 상위 종목을 보고, 관심 종목이 목표가에 닿으면 앱 푸시가 와요.</p></div></div>
+    <div class="slot kr"><time class="tnum">장중<small>조건이 맞으면</small></time><div><h3>정해 둔 규칙대로 주문</h3><p>규칙은 종목마다 모드와 한도를 따로 가져요. 실전일 때만 실제 주문이 나가고, 주문 시간과 중복 주문을 먼저 확인해요.</p><div class="modes"><span class="mode off">끄기</span><span class="mode dry">모의</span><span class="mode live">실전</span></div></div></div>
+    <div class="slot"><time class="tnum">15:30<small>장 마감 뒤</small></time><div><h3>체결과 잔고 정리</h3><p>체결 결과가 알림으로 남고, 내 계좌에서 국내·미국 보유 종목과 주문 내역을 확인해요.</p></div></div>
+    <div class="slot us"><time class="tnum" id="ustime">23:30<small>미국 정규장</small></time><div><h3>미국 관심 종목과 주문</h3><p>달러 시세와 목표가 알림, 미리보기 뒤 확인하는 지정가 주문까지. 서머타임에 맞춰 시간이 바뀌어요.</p></div></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2 class="disp">어디서 쓰든 같은 계정</h2>
+  <div class="ways">
+    <div class="way"><h3>웹</h3><p class="when">책상에서 넓게 볼 때</p><ol><li>Google 또는 GitHub로 가입</li><li>API 설정에 한국투자증권 앱 키, 시크릿, 계좌번호 등록</li><li>관심 종목을 담고 알림 켜기</li></ol></div>
+    <div class="way"><h3>안드로이드 앱</h3><p class="when">밖에서 알림 받을 때</p><ol><li class="ph">앱 설치 [배포 방법 확인 필요]</li><li>웹과 같은 계정으로 로그인</li><li>목표가, 체결, 주문 실패를 푸시로 받기</li></ol></div>
+    <div class="way"><h3>Claude</h3><p class="when">대화로 묻고 정리할 때</p><ol><li>Claude 설정에서 커스텀 커넥터 추가</li><li>로그인하고 Claude가 읽을 항목 확인</li><li>주문은 API 설정에서 따로 허용한 연결만</li></ol><code class="ph">https://[서비스 주소]/mcp</code></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact" style="padding-top:64px">
+  <div><h2 class="disp">문의</h2><p class="lead">막히는 곳이나 원하는 기능을 알려 주세요.</p></div>
+  <ul><li class="ph"><span>이메일</span><span>[확인 필요]</span></li><li class="ph"><span>GitHub</span><span>[확인 필요]</span></li><li><span>만든 곳</span><span>RealsnakeStudio</span></li></ul>
+</div></section>
+
+<footer><div class="wrap">KIS OF LIFE는 한국투자증권 Open API를 이용하는 서비스예요. 시세와 정보는 참고용이며, 투자 판단과 그 결과의 책임은 이용자 본인에게 있어요. © RealsnakeStudio</div></footer>
+
+<script>
+(function(){
+  const pct=h=>h/24*100;
+  // US regular session 09:30–16:00 New York, shown in Seoul time.
+  const ny=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',timeZoneName:'short'}).format(new Date());
+  const dst=/EDT/.test(ny);
+  const usStart=dst?22.5:23.5, usEnd=dst?5:6;
+  const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');
+  const kr=document.getElementById('kr'),u1=document.getElementById('us1'),u2=document.getElementById('us2');
+  kr.style.left=pct(9)+'%';kr.style.width=pct(6.5)+'%';
+  u1.style.left=pct(usStart)+'%';u1.style.width=(100-pct(usStart))+'%';
+  u2.style.left='0';u2.style.width=pct(usEnd)+'%';
+  u2.innerHTML='미국 정규장<small>~ '+fmt(usEnd)+'</small>';
+  u1.innerHTML='&nbsp;';
+  document.getElementById('ustime').firstChild.textContent=fmt(usStart);
+  const s=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+  const [H,M]=s.split(':').map(Number), h=H+M/60;
+  document.getElementById('now').style.left=pct(h)+'%';
+  document.getElementById('nowt').textContent='지금 '+s;
+  const inKr=h>=9&&h<15.5, inUs=h>=usStart||h<usEnd;
+  document.getElementById('status').innerHTML='서울 시간 기준이에요. 지금은 <b>'+(inKr?'한국 정규장 시간':inUs?'미국 정규장 시간':'두 시장 모두 정규장 밖')+'</b>이에요. 주말과 휴장일은 따로 표시하지 않았어요.';
+})();
+</script>
+</body>
+</html>
