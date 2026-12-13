@@ -78,6 +78,7 @@ h3{font-size:19px;line-height:1.45;font-weight:700}
 .step:last-child{border-bottom:0}
 .desc .no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--color-text);color:var(--color-bg);font-weight:700;margin-bottom:12px}
 .desc p{color:var(--color-text-muted);margin-top:6px}
+.desc .note{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--color-info-bg);color:var(--color-info);font-size:15px}
 .tools{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px;font-size:14px;color:var(--color-text-muted)}
 .tools:before{content:"Claude가 쓰는 기능";width:100%;font-size:13px;font-weight:700;color:var(--color-text)}
 .tools li{display:flex;align-items:center;gap:6px}.tools li:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--color-action)}

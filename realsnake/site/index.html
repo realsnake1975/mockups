@@ -82,20 +82,23 @@
 <div class="wrap">
 <section class="flow" id="flow" aria-labelledby="flow-title">
   <h2 id="flow-title">곡 하나가 채널에 올라가기까지</h2>
-  <p class="lead">Suno로 노래를 만든 뒤부터 업로드까지, 단계마다 이렇게 말하면 돼요. 대화 속 곡 제목과 숫자는 이해를 돕는 예시예요.</p>
+  <p class="lead">곡 프롬프트부터 업로드까지, 단계마다 이렇게 말하면 돼요. 노래 만들기는 내 Suno 계정으로, 그다음 편집과 업로드는 RealsnakeStudio가 해요. 대화 속 곡 제목과 숫자는 이해를 돕는 예시예요.</p>
 
   <article class="step">
-    <div class="desc"><span class="no tnum">1</span><h3>Suno로 노래 만들기</h3><p>노래는 내 Suno 계정으로 만들어요. Claude에 Suno 커넥터도 연결해 두면 대화 안에서 바로 만들 수 있어요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>Suno 노래 만들기</li><li>생성 기다리기</li></ul></div>
+    <div class="desc"><span class="no tnum">1</span><h3>곡 프롬프트 쓰고 Suno로 노래 만들기</h3><p>RealsnakeStudio는 노래를 만들지 않아요. Claude가 제목, 가사, 스타일, 빼고 싶은 요소까지 곡 프롬프트를 써 주고, 실제 노래는 Claude에 연결한 내 Suno 계정으로 만들어요.</p><p class="note">노래를 만들려면 Claude에 Suno 커넥터를 연결하고 내 Suno 계정으로 로그인해야 해요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>곡 프롬프트 쓰기 (Claude)</li><li>노래 만들기 (내 Suno 연결)</li></ul></div>
     <div class="chat" aria-label="대화 예시">
-      <span class="who">나</span><p class="msg me">비 오는 밤 분위기 시티팝 하나 만들어줘. 제목은 '비 오는 밤에'.</p>
-      <span class="call">Suno 노래 만들기</span>
-      <p class="msg ai">두 가지 버전이 나왔어요. 1번은 템포가 조금 빠르고, 2번은 보컬이 더 부드러워요. 들어보시고 하나 골라 주세요.</p>
-      <span class="who">나</span><p class="msg me">2번으로 하자.</p>
+      <span class="who">나</span><p class="msg me">비 오는 밤 분위기 시티팝 하나 쓰고 싶어. 제목은 '비 오는 밤에'.</p>
+      <div class="msg ai">곡 프롬프트를 이렇게 써 봤어요.
+        <dl class="rows"><div><dt>제목</dt><dd>비 오는 밤에</dd></div><div><dt>스타일</dt><dd>시티팝, 미디엄 템포, 여성 보컬</dd></div><div><dt>가사</dt><dd>1절 · 후렴 · 2절 · 후렴</dd></div><div><dt>빼기</dt><dd>랩, 강한 디스토션</dd></div></dl>
+        이대로 연결된 내 Suno 계정에서 만들까요?</div>
+      <span class="who">나</span><p class="msg me">응, 만들어줘.</p>
+      <span class="call">Suno 노래 만들기 (내 Suno 계정)</span>
+      <p class="msg ai">두 가지 버전이 나왔어요. 들어보시고 하나 골라 주세요.</p>
     </div>
   </article>
 
   <article class="step">
-    <div class="desc"><span class="no tnum">2</span><h3>장면 영상 가져오기</h3><p>Suno에서 장면을 이어 붙인 16:9 영상을 만들고, RealsnakeStudio로 가져와 편집을 시작해요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>Suno 영상 조립</li><li>영상 받기</li><li>파일 가져오기</li></ul></div>
+    <div class="desc"><span class="no tnum">2</span><h3>장면 영상 가져오기</h3><p>내 Suno 계정에서 장면을 이어 붙인 16:9 영상을 만들고, RealsnakeStudio로 가져와 편집을 시작해요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>Suno 영상 조립</li><li>영상 받기</li><li>파일 가져오기</li></ul></div>
     <div class="chat" aria-label="대화 예시">
       <span class="who">나</span><p class="msg me">2번 노래로 뮤직비디오 장면 만들어서 가져와줘.</p>
       <span class="call">Suno 영상 조립 → 파일 가져오기</span>
@@ -104,7 +107,7 @@
   </article>
 
   <article class="step">
-    <div class="desc"><span class="no tnum">3</span><h3>박자에 맞춘 가사 자막</h3><p>Suno가 알려주는 단어별 타이밍으로 자막을 만들어요. 불리는 단어가 차오르는 가라오케 자막도 돼요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>가사 타이밍</li><li>자막 만들기</li></ul></div>
+    <div class="desc"><span class="no tnum">3</span><h3>박자에 맞춘 가사 자막</h3><p>내 Suno 계정에서 받은 단어별 타이밍으로 자막을 만들어요. 불리는 단어가 차오르는 가라오케 자막도 돼요.</p><ul class="tools" aria-label="Claude가 쓰는 기능"><li>가사 타이밍</li><li>자막 만들기</li></ul></div>
     <div class="chat" aria-label="대화 예시">
       <span class="who">나</span><p class="msg me">가사 자막 넣어줘. 부르는 단어가 차오르게.</p>
       <span class="call">가사 타이밍 → 자막 만들기</span>
@@ -165,7 +168,7 @@
 <div class="wrap">
 <section class="features" id="features" aria-labelledby="features-title">
   <div class="sec">
-    <div><h2 id="features-title">노래 다음 단계의 편집을 맡아요</h2><p class="lead">Suno가 노래와 장면을 만들고 나면, 채널에 올리기까지 필요한 일이에요. 색은 편집 화면의 트랙 색과 같아요.</p></div>
+    <div><h2 id="features-title">노래 다음 단계의 편집을 맡아요</h2><p class="lead">RealsnakeStudio는 노래를 만들지 않아요. 내 Suno 계정으로 노래와 장면을 만든 뒤, 채널에 올리기까지 필요한 일을 해요. 색은 편집 화면의 트랙 색과 같아요.</p></div>
     <div class="tracks">
       <div class="tr"><i class="t-lyr"></i><div><h3>박자 맞춘 가사 자막</h3><p>단어가 불리는 순간에 맞춰 가사가 채워지는 가라오케 자막.</p></div></div>
       <div class="tr"><i class="t-vid"></i><div><h3>가로 영상과 세로 영상</h3><p>같은 노래로 16:9 유튜브 영상과 9:16 쇼츠·릴스·틱톡 영상을 함께. 여러 클립 이어 붙이기, 로고와 문구 넣기도 돼요.</p></div></div>
@@ -190,7 +193,7 @@
         <li><h3>Claude에 커넥터 추가</h3><p>Claude 설정의 커넥터에서 커스텀 커넥터를 추가하고 아래 주소를 넣어요.</p>
           <div class="code"><code data-text="mcp">주소 준비 중</code><button class="pill" type="button" data-copy="mcp">복사</button></div></li>
         <li><h3>채널 계정 연결</h3><p>“유튜브 연결해줘”라고 하면 Claude가 연결 링크를 줘요. 인스타그램, 틱톡도 같아요.</p></li>
-        <li><h3>Suno 커넥터도 함께</h3><p>Suno 커넥터를 같이 연결해 두면 노래 만들기부터 업로드까지 한 대화에서 끝나요.</p></li>
+        <li><h3>Suno 커넥터 연결 (노래를 만들 때)</h3><p>노래는 내 Suno 계정으로 만들어요. Claude에 Suno 커넥터를 추가하고 내 Suno 계정으로 로그인해 두면, 곡 프롬프트부터 업로드까지 한 대화에서 끝나요.</p></li>
       </ol>
       <details class="cli">
         <summary>Claude Code에서 쓰기</summary>
