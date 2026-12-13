@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>자동매매 메뉴 재구성 시안</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Manrope:wght@600;800&display=swap">
+<style>
+@page{size:1440px 900px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#0d1118;color:#e9edf4;font-family:'Noto Sans KR',sans-serif;font-size:14px}
+.page{width:1440px;height:900px;padding:36px 44px;page-break-after:always;overflow:hidden;position:relative}
+.label{font-size:12px;letter-spacing:1.4px;color:#a0aab8;font-weight:700}
+h1{font-family:Manrope,'Noto Sans KR';font-size:30px;letter-spacing:-1px;margin:6px 0 6px}
+h2{font-size:22px;margin:4px 0 4px;letter-spacing:-.5px}
+.lead{color:#a0aab8;margin:0 0 18px;font-size:15px;line-height:1.6}
+.frame{border:1px solid #2a323e;border-radius:12px;background:#0d1118;overflow:hidden}
+.topbar{height:44px;border-bottom:1px solid #222a35;display:flex;align-items:center;padding:0 22px;color:#8d97a6;font-size:13px;gap:8px}
+.side{width:170px;background:#10151d;border-right:1px solid #222a35;padding:16px 10px;display:flex;flex-direction:column;gap:4px}
+.nav{padding:8px 10px;border-radius:7px;color:#929cab;font-size:13px}.nav.on{background:#1b2a27;color:#91eabc;font-weight:700}
+.main{flex:1;padding:18px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel{border:1px solid #262e39;background:#121821;border-radius:10px;padding:14px 16px}
+.kicker{font-size:11px;letter-spacing:1.2px;color:#a0aab8;font-weight:700}
+.panel h3{font-size:15px;margin:4px 0 8px}
+.seg{display:inline-flex;gap:3px;padding:3px;border:1px solid #262e39;border-radius:10px;flex-wrap:wrap}
+.seg span{padding:5px 12px;border-radius:7px;color:#8a94a3;font-weight:700;font-size:13px}
+.seg span.on{background:#1c2633;color:#3ddc97}
+.big{display:flex;gap:8px}
+.big div{flex:1;border:1px solid #262e39;border-radius:10px;padding:10px 14px;background:#10151d}
+.big div b{display:block;font-size:15px}.big div small{color:#a0aab8;font-size:12px}
+.big div.on{border-color:#3ddc97;background:#13201b}.big div.on b{color:#3ddc97}
+.sub{display:flex;gap:18px;border-bottom:1px solid #262e39;padding:0 2px}
+.sub span{padding:8px 0;color:#8a94a3;font-weight:700;font-size:13px}.sub span.on{color:#e9edf4;border-bottom:2px solid #3ddc97}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #222a34;font-size:13px}
+.muted{color:#a0aab8}.small{font-size:12px}.accent{color:#3ddc97}.warn{color:#f0b44c}.live{color:#ff6b78}
+.sel{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #2f6f55;border-radius:10px;background:#101a16;font-size:13px}
+.field{background:#0d1219;border:1px solid #303845;border-radius:6px;padding:7px 10px;color:#c9d0da;font-size:12px}
+.btn{background:#54d99d;color:#0a1b13;font-weight:800;border-radius:7px;padding:7px 14px;font-size:12px;display:inline-block}
+.obtn{border:1px solid #303845;border-radius:7px;padding:6px 10px;font-size:12px;color:#c9d0da;display:inline-block}
+.strip{display:flex;gap:14px;align-items:center;border:1px dashed #3a4656;border-radius:10px;padding:8px 14px;font-size:12.5px;color:#c9d0da}
+.tag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px}
+.tag.new{background:#3ddc97;color:#06110c}.tag.mv{background:#f0b44c;color:#1a1204}
+.callout{position:absolute;background:#f0b44c;color:#1a1204;font-weight:700;font-size:12px;padding:6px 10px;border-radius:8px;max-width:260px;line-height:1.45;box-shadow:0 6px 18px #0008}
+.note{background:#151b24;border:1px solid #2a323e;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.65;color:#c9d0da}
+.note b{color:#e9edf4}
+.grid2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:12px}
+.phone{width:300px;height:640px;border:1px solid #2a323e;border-radius:28px;background:#0b0f15;overflow:hidden;display:flex;flex-direction:column}
+.ph-head{padding:14px 14px 8px;font-weight:800;font-size:15px}
+.ph-body{padding:0 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid #262e39;border-radius:8px;padding:6px 9px;font-size:12px;color:#919baa;font-weight:700;flex-grow:1;text-align:center}
+.chips span.on{border-color:#40d99a;color:#40d99a}
+.ph-tab{display:flex;border-top:1px solid #262e39;padding:8px 0 14px;justify-content:space-around;font-size:10.5px;color:#919baa}
+.ph-tab .on{color:#40d99a;font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid #262e39;padding:10px 10px;text-align:left;vertical-align:top;line-height:1.5}
+th{color:#a0aab8;font-size:12px;letter-spacing:.5px}
+.pro{color:#3ddc97}.con{color:#f0b44c}
+</style>
+</head>
+<body>
+
+<!-- 1. 요약 -->
+<section class="page">
+  <div class="label">KIS OF LIFE · 자동매매 화면 · UI 시안</div>
+  <h1>자동매매 메뉴를 '종목별'과 '계좌 전체'로 나누기</h1>
+  <p class="lead">지금은 탭 7개가 한 줄에 나란히 있어요. 앞의 4개는 고른 종목에만 적용되고(종목을 먼저 골라야 보임), 뒤의 3개는 계좌 전체에 적용돼요.<br>기능은 하나도 빼지 않고 위치만 옮기는 세 가지 안을 비교했어요. 다음 쪽부터 웹, 마지막 쪽이 모바일 앱이에요.</p>
+  <div class="frame" style="padding:4px 10px">
+  <table>
+    <tr><th style="width:150px">안</th><th style="width:330px">구성</th><th>좋은 점</th><th>아쉬운 점</th></tr>
+    <tr><td><b>현재</b></td><td>정기 매수 · 조건 매매 · 알고리즘 매매 · 백테스트 · 종목군 백테스트 · 모드·한도 · 주문 기록 (한 줄 7개)</td><td>한 번에 다 보임</td><td class="con">종목에 붙는 메뉴와 계좌 전체 메뉴가 섞여 있어, 모드·한도를 누르면 위의 종목 선택이 왜 남아 있는지 헷갈림</td></tr>
+    <tr><td><b>A안 · 세 묶음</b><br><span class="small accent">코디네이터 제안</span></td><td><b>매매 규칙</b>(정기 매수, 조건 매매, 알고리즘 매매) · <b>검증</b>(백테스트, 종목군 백테스트) · <b>운영</b>(모드·한도, 주문 기록)</td><td class="pro">하는 일 기준이라 이름만 보고 찾기 쉬움. 백테스트 두 개가 한곳에 모임</td><td class="con">'검증' 안에서 백테스트는 종목별, 종목군은 전체라 성격이 다시 섞임. 탭을 두 번 눌러야 함</td></tr>
+    <tr><td><b>B안 · 두 묶음</b><br><span class="small accent">추천</span></td><td><b>종목별 설정</b>(종목 고르기 → 정기 매수, 조건 매매, 알고리즘 매매, 백테스트) · <b>계좌 전체</b>(모드·한도, 주문 기록, 종목군 백테스트)</td><td class="pro">말씀하신 기준(종목별 vs 전체) 그대로. 종목을 고르면 그 종목 작업만 보여서 화면 상태가 분명함. 모바일의 종목 화면(4탭)과 구조가 같아짐</td><td class="con">종목군 백테스트가 '계좌 전체'로 가서 한 종목 백테스트와 떨어짐 (서로 링크로 이어 줌)</td></tr>
+  </table>
+  </div>
+  <div class="note" style="margin-top:16px"><b>공통으로 넣은 것</b> · 화면 맨 위에 '계좌 전체 상태' 한 줄(전체 모드, 1건·하루 한도)을 늘 보여 주고, 누르면 모드·한도로 가요. 종목별 화면에서도 지금 어떤 모드로 주문이 나가는지 바로 보이게 하려는 거예요. 종목별 모드 덮어쓰기('이 종목 모드')는 지금처럼 종목 화면 안에 남아요.<br>
+  <b>숫자와 종목은 예시예요.</b> 실제 계좌 데이터가 아니라 배치를 보여 주려고 넣은 값이에요.</div>
+</section>
+
+<!-- 2. 웹 현재 -->
+<section class="page">
+  <div class="label">웹 대시보드 · 현재</div>
+  <h2>지금: 탭 7개가 한 줄</h2>
+  <div class="frame" style="display:flex;height:770px;margin-top:10px">
+    <div class="side"><div style="font-family:Manrope;font-weight:800;padding:4px 8px 14px">KIS OF LIFE</div><div class="nav">대시보드</div><div class="nav">관심 종목</div><div class="nav">계좌</div><div class="nav on">자동매매</div><div class="nav">설정</div></div>
+    <div style="flex:1;display:flex;flex-direction:column"><div class="topbar">KIS OF LIFE <span>/</span> 자동매매</div>
+    <div class="main">
+      <div><b style="font-size:20px">자동매매</b><div class="muted small">종목별 정기 매수·조건 매매·알고리즘 매매를 설정하고, 자동 주문 모드와 안전 한도, 모든 주문 기록을 확인하세요.</div></div>
+      <div class="panel"><div class="kicker">AUTO TRADING STOCKS</div><h3>자동매매 종목 <span class="muted small">3</span></h3>
+        <div class="seg"><span class="on">국내 3</span><span>미국 1</span></div>
+        <div class="row"><span><b>삼성전자</b> <span class="muted small">005930</span></span><span class="muted small">정기 매수 1 · 조건 매매 2 · 알고리즘 매매 0 · 켜짐 2 · 전체 모드</span><span class="accent small">설정</span></div>
+        <div class="row"><span><b>SK하이닉스</b> <span class="muted small">000660</span></span><span class="muted small">정기 매수 0 · 조건 매매 1 · 알고리즘 매매 1 · 켜짐 1 · <span class="live">이 종목 실전</span></span><span class="accent small">설정</span></div>
+      </div>
+      <div class="seg" style="align-self:flex-start"><span class="on">정기 매수</span><span>조건 매매</span><span>알고리즘 매매</span><span>백테스트</span><span>종목군 백테스트</span><span>모드·한도</span><span>주문 기록</span></div>
+      <div class="sel"><b>삼성전자</b><span class="muted">005930</span> 정기 매수<span class="muted" style="margin-left:auto">닫기</span></div>
+      <div class="panel"><div class="kicker">SCHEDULED BUY</div><h3>삼성전자 정기 매수</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="field">매주 월 09:05</span><span class="field">수량 10</span><span class="field">주</span><span class="field">시장가</span><span class="field">기간 2026-12-15 ~</span><span class="btn">추가</span></div>
+        <div class="row"><span>매주 월 09:05 · 10주 · 시장가</span><span class="accent small">켜짐</span></div></div>
+    </div></div>
+  </div>
+  <div class="callout" style="left:880px;top:615px">앞 4개는 위에서 고른 종목에, 뒤 3개는 계좌 전체에 적용돼요. 같은 줄이라 구분이 안 돼요.</div>
+  <div class="callout" style="left:880px;top:690px">'모드·한도'를 눌러도 위의 종목 목록은 그대로 남아 있어요.</div>
+</section>
+
+<!-- 3. 웹 A안 -->
+<section class="page">
+  <div class="label">웹 대시보드 · A안</div>
+  <h2>A안: 매매 규칙 / 검증 / 운영, 세 묶음</h2>
+  <div class="frame" style="display:flex;height:770px;margin-top:10px">
+    <div class="side"><div style="font-family:Manrope;font-weight:800;padding:4px 8px 14px">KIS OF LIFE</div><div class="nav">대시보드</div><div class="nav">관심 종목</div><div class="nav">계좌</div><div class="nav on">자동매매</div><div class="nav">설정</div></div>
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0"><div class="topbar">KIS OF LIFE <span>/</span> 자동매매 <span>/</span> 매매 규칙</div>
+    <div class="main">
+      <div class="strip"><span class="tag new">새로</span><b>계좌 전체</b><span>전체 모드 <b class="warn">연습</b></span><span>1건 한도 100만 원</span><span>하루 한도 300만 원</span><span class="accent" style="margin-left:auto">모드·한도 바꾸기 ›</span></div>
+      <div class="big"><div class="on"><b>매매 규칙</b><small>종목별 · 정기 매수, 조건 매매, 알고리즘 매매</small></div><div><b>검증</b><small>백테스트, 종목군 백테스트</small></div><div><b>운영</b><small>계좌 전체 · 모드·한도, 주문 기록</small></div></div>
+      <div class="grid2">
+        <div class="panel"><div class="kicker">AUTO TRADING STOCKS</div><h3>자동매매 종목</h3><div class="seg"><span class="on">국내 3</span><span>미국 1</span></div>
+          <div class="row" style="background:#101a16;padding:8px"><span><b>삼성전자</b><br><span class="muted small">규칙 3 · 켜짐 2</span></span><span class="muted small">전체 모드</span></div>
+          <div class="row"><span><b>SK하이닉스</b><br><span class="muted small">규칙 2 · 켜짐 1</span></span><span class="live small">실전</span></div>
+          <div class="row"><span><b>NAVER</b><br><span class="muted small">규칙 1 · 꺼짐</span></span><span class="muted small">전체 모드</span></div>
+          <div class="field" style="margin-top:10px">종목 검색</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <div class="sel"><b>삼성전자</b><span class="muted">005930</span><span style="margin-left:14px">이 종목 모드</span><span class="seg" style="padding:2px"><span class="on">전체 설정</span><span>연습</span><span>실전</span></span><span class="muted" style="margin-left:auto">닫기</span></div>
+          <div class="sub"><span>정기 매수 1</span><span class="on">조건 매매 2</span><span>알고리즘 매매 0</span></div>
+          <div class="panel"><div class="kicker">CONDITION TRADING</div><h3>삼성전자 조건 매매</h3>
+            <div class="seg"><span class="on">매수</span><span>매도</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><span class="field">기준가: 최근 체결가</span><span class="field">-3% 내리면</span><span class="field">10주</span><span class="field">최유리 IOC</span><span class="btn">추가</span></div>
+            <div class="row" style="margin-top:6px"><span>-3% 매수 · 10주</span><span class="accent small">켜짐</span></div>
+            <div class="row"><span>+5% 매도 · 전량</span><span class="accent small">켜짐</span></div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px">
+        <div class="note" style="flex:1"><b>검증을 누르면</b><div class="sub" style="margin-top:6px"><span class="on">백테스트 (한 종목)</span><span>종목군 백테스트</span></div><span class="small muted">백테스트는 왼쪽 종목 목록이 그대로 보이고, 종목군 백테스트는 목록 없이 넓게 보여요.</span></div>
+        <div class="note" style="flex:1"><b>운영을 누르면</b><div class="sub" style="margin-top:6px"><span class="on">모드·한도</span><span>주문 기록</span></div><span class="small muted">종목 목록이 사라지고 계좌 전체 설정만 보여요. 종목별 모드 덮어쓰기 목록도 여기서 한눈에 봐요.</span></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 4. 웹 B안 -->
+<section class="page">
+  <div class="label">웹 대시보드 · B안 (추천)</div>
+  <h2>B안: 종목별 설정 / 계좌 전체, 두 묶음</h2>
+  <div class="frame" style="display:flex;height:770px;margin-top:10px">
+    <div class="side"><div style="font-family:Manrope;font-weight:800;padding:4px 8px 14px">KIS OF LIFE</div><div class="nav">대시보드</div><div class="nav">관심 종목</div><div class="nav">계좌</div><div class="nav on">자동매매</div><div class="nav">설정</div></div>
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0"><div class="topbar">KIS OF LIFE <span>/</span> 자동매매 <span>/</span> 종목별 설정</div>
+    <div class="main">
+      <div style="display:flex;align-items:center;gap:14px"><div class="seg" style="font-size:15px"><span class="on" style="font-size:14px;padding:7px 18px">종목별 설정</span><span style="font-size:14px;padding:7px 18px">계좌 전체</span></div>
+        <div class="strip" style="flex:1"><span>전체 모드 <b class="warn">연습</b></span><span>1건 100만 원 · 하루 300만 원</span><span>오늘 자동 주문 3건</span><span class="accent" style="margin-left:auto">계좌 전체 ›</span></div></div>
+      <div class="grid2">
+        <div class="panel"><div class="kicker">STOCKS</div><h3>자동매매 종목</h3><div class="seg"><span class="on">국내 3</span><span>미국 1</span></div>
+          <div class="row" style="background:#101a16;padding:8px"><span><b>삼성전자</b><br><span class="muted small">정기 1 · 조건 2 · 알고리즘 0</span></span><span class="muted small">켜짐 2</span></div>
+          <div class="row"><span><b>SK하이닉스</b><br><span class="muted small">조건 1 · 알고리즘 1</span></span><span class="live small">실전</span></div>
+          <div class="row"><span><b>NAVER</b><br><span class="muted small">정기 1</span></span><span class="muted small">꺼짐</span></div>
+          <div class="field" style="margin-top:10px">종목 검색 · 추가</div></div>
+        <div class="panel" style="border-color:#2f6f55;padding:0;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#101a16;border-bottom:1px solid #262e39"><b style="font-size:17px">삼성전자</b><span class="muted">005930 · 국내</span><span style="margin-left:auto" class="small">이 종목 모드</span><span class="seg" style="padding:2px"><span class="on">전체 설정 (연습)</span><span>연습</span><span>실전</span></span></div>
+          <div class="sub" style="padding:0 16px;gap:22px"><span>정기 매수 1</span><span>조건 매매 2</span><span class="on">알고리즘 매매 0</span><span>백테스트</span></div>
+          <div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px">
+            <div class="seg"><span class="on">변동성 돌파</span><span>이동평균 교차</span><span>평균회귀</span><span>듀얼 모멘텀</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="field">K 0.5</span><span class="field">1회 금액 50만 원</span><span class="field">다음 날 시가 매도</span><span class="btn">규칙 추가 (꺼진 채로)</span></div>
+            <div class="muted small">설정된 변동성 돌파 규칙이 없어요. '백테스트' 탭에서 먼저 결과를 보고 만들 수 있어요.</div>
+          </div></div>
+      </div>
+      <div style="display:flex;gap:12px">
+        <div class="note" style="flex:1.2"><b>'계좌 전체'를 누르면</b> 종목 목록이 사라지고 아래 세 탭만 보여요.<div class="sub" style="margin-top:6px"><span class="on">모드·한도</span><span>주문 기록</span><span>종목군 백테스트</span></div><span class="small muted">모드·한도 안에 '종목별 모드 덮어쓰기' 목록(실전 2, 연습 1)을 함께 보여 줘요.</span></div>
+        <div class="note" style="flex:1"><b>바뀌는 점</b><br>· 종목별 탭 4개는 고른 종목 카드 안으로 들어가서, 종목이 없으면 탭도 안 보여요.<br>· 종목군 백테스트 결과에서 종목을 누르면 그 종목의 '백테스트' 탭으로 이어져요.</div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 5. 모바일 -->
+<section class="page">
+  <div class="label">모바일 앱 · 자동매매 탭</div>
+  <h2>모바일: 현재 / A안 / B안</h2>
+  <p class="lead" style="margin-bottom:12px">앱은 이미 종목 화면(정기 매수·조건 매매·알고리즘 매매·백테스트 4탭)이 따로 있어서, 바뀌는 곳은 하단 '자동매매' 탭 첫 화면의 칩 6개예요.</p>
+  <div style="display:flex;gap:40px;align-items:flex-start">
+    <div><div class="label" style="margin-bottom:8px">현재 · 칩 6개</div><div class="phone"><div class="ph-head">자동매매</div><div class="ph-body">
+      <div class="chips"><span class="on">정기 매수</span><span>조건 매매</span><span>알고리즘 매매</span><span>종목군</span><span>모드·한도</span><span>주문 기록</span></div>
+      <div class="chips"><span class="on">국내</span><span>미국</span></div>
+      <div class="panel"><div class="kicker">SCHEDULED BUY</div><h3>국내 정기 매수 종목 2</h3><div class="btn" style="width:100%;text-align:center">+ 종목 선택해서 설정</div>
+        <div class="row"><span>삼성전자</span><span class="muted small">1개 · 켜짐 1 ›</span></div><div class="row"><span>NAVER</span><span class="muted small">1개 · 꺼짐 ›</span></div></div>
+      <div class="muted small">종목별 칩과 전체 칩이 섞여 있어요.</div>
+      </div><div class="ph-tab"><span>대시보드</span><span>관심</span><span>계좌</span><span class="on">자동매매</span><span>설정</span></div></div></div>
+
+    <div><div class="label" style="margin-bottom:8px">A안 · 세 묶음 + 하위 칩</div><div class="phone"><div class="ph-head">자동매매</div><div class="ph-body">
+      <div class="seg" style="width:100%"><span class="on" style="flex:1;text-align:center">매매 규칙</span><span style="flex:1;text-align:center">검증</span><span style="flex:1;text-align:center">운영</span></div>
+      <div class="strip" style="padding:6px 10px">전체 모드 <b class="warn">연습</b> · 1건 100만 <span class="accent" style="margin-left:auto">›</span></div>
+      <div class="chips"><span class="on">정기 매수</span><span>조건 매매</span><span>알고리즘</span></div>
+      <div class="chips"><span class="on">국내</span><span>미국</span></div>
+      <div class="panel"><h3>국내 정기 매수 종목 2</h3><div class="btn" style="width:100%;text-align:center">+ 종목 선택해서 설정</div>
+        <div class="row"><span>삼성전자</span><span class="muted small">켜짐 1 ›</span></div><div class="row"><span>NAVER</span><span class="muted small">꺼짐 ›</span></div></div>
+      <div class="muted small">검증: 종목군 (한 종목 백테스트는 종목 화면) · 운영: 모드·한도 / 주문 기록</div>
+      </div><div class="ph-tab"><span>대시보드</span><span>관심</span><span>계좌</span><span class="on">자동매매</span><span>설정</span></div></div></div>
+
+    <div><div class="label" style="margin-bottom:8px;color:#3ddc97">B안 · 종목별 / 계좌 전체 (추천)</div><div class="phone"><div class="ph-head">자동매매</div><div class="ph-body">
+      <div class="seg" style="width:100%"><span class="on" style="flex:1;text-align:center">종목별</span><span style="flex:1;text-align:center">계좌 전체</span></div>
+      <div class="strip" style="padding:6px 10px">전체 모드 <b class="warn">연습</b> · 1건 100만 <span class="accent" style="margin-left:auto">›</span></div>
+      <div class="chips"><span class="on">국내 3</span><span>미국 1</span></div>
+      <div class="panel" style="padding:10px 12px"><div class="btn" style="width:100%;text-align:center">+ 종목 추가</div>
+        <div class="row"><span><b>삼성전자</b><br><span class="muted small">정기 1 · 조건 2</span></span><span class="muted small">켜짐 2 ›</span></div>
+        <div class="row"><span><b>SK하이닉스</b><br><span class="muted small">조건 1 · 알고리즘 1</span></span><span class="live small">실전 ›</span></div>
+        <div class="row"><span><b>NAVER</b><br><span class="muted small">정기 1</span></span><span class="muted small">꺼짐 ›</span></div></div>
+      <div class="muted small">종목을 누르면 지금의 종목 화면(4탭). 계좌 전체: 모드·한도 / 주문 기록 / 종목군 백테스트</div>
+      </div><div class="ph-tab"><span>대시보드</span><span>관심</span><span>계좌</span><span class="on">자동매매</span><span>설정</span></div></div></div>
+
+    <div class="note" style="flex:1;align-self:stretch"><b>모바일에서 B안이 나은 이유</b><br><br>· 지금은 규칙 종류별로 목록이 나뉘어서, 한 종목의 규칙을 보려면 칩을 세 번 바꿔야 해요. B안은 종목 하나에 규칙 수가 한 줄로 보여요.<br><br>· 종목을 누르면 열리는 종목 화면(4탭)은 그대로 써서 바뀌는 코드가 적어요.<br><br>· A안은 칩이 두 줄(묶음 + 하위)이 되어 작은 화면에서 한 단계가 늘어요.</div>
+  </div>
+</section>
+
+</body>
+</html>
