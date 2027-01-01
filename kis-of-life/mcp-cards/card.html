@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIS OF LIFE</title>
+<style>/* Neutral colours come from the host, so the card sits in the conversation; the colours with a meaning are ours. */
+:root {
+  color-scheme: light dark;
+  --bg: var(--color-background-primary, light-dark(#fdfdfc, #20242b));
+  --soft: var(--color-background-secondary, light-dark(#f1f2f4, #2b303a));
+  --text: var(--color-text-primary, light-dark(#1b2027, #e9edf2));
+  --muted: var(--color-text-secondary, light-dark(#59626e, #aab3c0));
+  --line: var(--color-border-tertiary, light-dark(#dcdfe4, #3a414d));
+  --control: light-dark(#868f9b, #7c8797);
+  --live: light-dark(#bf3026, #cf4236);
+  --live-bg: light-dark(#fde7e4, #4b2320);
+  --live-text: light-dark(#9c231a, #ffb9b1);
+  --practice-bg: light-dark(#fdf0c6, #463a14);
+  --practice-text: light-dark(#674a00, #ffdb7d);
+  --run: #40d99a;
+  --run-text: #06110c;
+  --ok: light-dark(#0b6b45, #6fe0b0);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--font-sans, system-ui, sans-serif); }
+main { padding: 18px 16px; max-width: 680px; margin: auto; word-break: keep-all; overflow-wrap: anywhere; }
+h1 { font-size: 19px; line-height: 1.35; margin: 0 0 4px; }
+h2 { font-size: 16px; line-height: 1.4; margin: 0; }
+p { margin: 0 0 12px; }
+.quiet { color: var(--muted); font-size: 15px; }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+button, .field input, .field select { font: inherit; min-height: 44px; border-radius: 8px; }
+button { padding: 9px 14px; border: 1px solid var(--control); background: transparent; color: var(--text); font-weight: 600; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--soft); }
+button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--color-ring-primary, light-dark(#3b6fb5, #8ab8f5)); outline-offset: 2px; }
+button:disabled { opacity: .55; cursor: default; }
+button.live, button.live:hover:not(:disabled) { background: var(--live); border-color: var(--live); color: #fff; }
+button.run, button.run:hover:not(:disabled) { background: var(--run); border-color: var(--run); color: var(--run-text); }
+button.practice, button.practice:hover:not(:disabled) { background: var(--practice-bg); border-color: var(--practice-text); color: var(--practice-text); }
+button.to-live { border-color: var(--live-text); color: var(--live-text); }
+button.plain { border-color: transparent; color: var(--muted); }
+button.danger { border-color: transparent; color: var(--live-text); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.actions + .quiet { margin: 10px 0 0; }
+.actions > .live, .actions > .run, .actions > .practice { flex: 1 1 200px; }
+
+.mode { display: inline-block; padding: 1px 8px; border-radius: 5px; font-size: 14px; font-weight: 700; background: var(--soft); color: var(--muted); white-space: nowrap; }
+.mode.LIVE { background: var(--live-bg); color: var(--live-text); }
+.mode.DRY_RUN { background: var(--practice-bg); color: var(--practice-text); }
+
+dl { margin: 12px 0 0; }
+dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+dt { color: var(--muted); min-width: 0; }
+dd { margin: 0; flex: none; max-width: 62%; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+dd .before { color: var(--muted); font-weight: 400; }
+ul.notes { margin: 14px 0 0; padding: 0 0 0 20px; color: var(--muted); font-size: 15px; }
+ul.notes li { margin: 4px 0; }
+ul.notes.warn { color: var(--live-text); }
+.error { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--live-bg); color: var(--live-text); }
+.done { color: var(--ok); }
+
+.stock { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.stock .top { display: flex; align-items: center; gap: 12px; }
+.stock .who { flex: 1; min-width: 0; }
+.stock .who p { margin: 2px 0 0; }
+.stock .top button { flex: none; }
+details { margin-top: 4px; }
+summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); cursor: pointer; font-size: 15px; list-style: none; width: fit-content; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 7px; height: 7px; margin: -3px 4px 0 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.rule { padding: 10px 0 10px 12px; border-left: 2px solid var(--line); margin-bottom: 10px; }
+.rule p { margin: 2px 0 8px; }
+.rule .row { display: flex; gap: 8px; justify-content: space-between; }
+.field { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.field input, .field select { width: 170px; padding: 8px 10px; border: 1px solid var(--control); background: var(--bg); color: var(--text); text-align: right; }
+
+form > button { margin: 8px 0 4px; }
+
+.wait i { display: block; height: 16px; margin: 0 0 14px; border-radius: 5px; background: var(--soft); }
+.wait i:nth-of-type(2) { width: 78%; }
+.wait i:nth-of-type(3) { width: 52%; }
+
+@media (max-width: 420px) {
+  .stock .top button { padding-inline: 10px; }
+  .field { flex-wrap: wrap; gap: 2px 12px; }
+  .field input, .field select { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main id="card" aria-live="polite"><div class="wait" role="status"><span class="sr">불러오는 중이에요</span><i></i><i></i><i></i></div></main>
+<script>// The common part of every card: talks to the host (MCP Apps, JSON-RPC over postMessage), draws the view a tool result
+// names in its `view` field, and has the pieces views share. A view is a file in views/ that calls KIS.view(name, draw).
+const KIS = (() => {
+  const root = document.getElementById('card');
+  const views = {};
+  const waiting = new Map();
+  let nextId = 1;
+  let host = window.parent;
+  let input = {};          // arguments of the tool call this card shows
+  let back = null;         // what "뒤로" returns to
+  let drawn = 0;
+
+  const send = message => host.postMessage({ jsonrpc: '2.0', ...message }, '*');
+  const request = (method, params) => new Promise((resolve, reject) => {
+    const id = nextId++;
+    waiting.set(id, { resolve, reject });
+    send({ id, method, params });
+  });
+  const notify = (method, params) => send({ method, params });
+
+  window.addEventListener('message', event => {
+    if (event.source !== host) return;
+    const m = event.data;
+    if (!m || m.jsonrpc !== '2.0') return;
+    if (m.id !== undefined && !m.method) {
+      const call = waiting.get(m.id);
+      waiting.delete(m.id);
+      if (call) m.error ? call.reject(new Error(m.error.message || '요청이 실패했어요.')) : call.resolve(m.result);
+    } else if (m.method === 'ui/notifications/tool-input') {
+      input = m.params?.arguments || {};
+    } else if (m.method === 'ui/notifications/tool-result') {
+      fromTool(m.params);
+    } else if (m.method === 'ui/notifications/tool-cancelled') {
+      message('취소됐어요', '대화에서 다시 요청해 주세요.');
+    } else if (m.method === 'ui/notifications/host-context-changed') {
+      context(m.params);
+    } else if (m.id !== undefined) {
+      if (m.method === 'ping' || m.method === 'ui/resource-teardown') send({ id: m.id, result: {} });
+      else send({ id: m.id, error: { code: -32601, message: 'Method not found' } });
+    }
+  });
+
+  function context(c) {
+    if (!c) return;
+    if (c.theme) document.documentElement.dataset.theme = c.theme;
+    for (const [key, value] of Object.entries(c.styles?.variables || {})) if (value) document.documentElement.style.setProperty(key, value);
+    const inset = c.safeAreaInsets;
+    if (inset) document.body.style.padding = `${inset.top}px ${inset.right}px ${inset.bottom}px ${inset.left}px`;
+  }
+
+  /** The JSON of a tool result; an error result becomes an Error with the server's own words. */
+  function read(result) {
+    const text = (result?.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
+    if (result?.isError) throw new Error(text || '요청이 실패했어요.');
+    return JSON.parse(text);
+  }
+
+  function fromTool(result) {
+    try { back = null; show(read(result)); } catch (e) { message('처리하지 못했어요', e instanceof SyntaxError ? '결과를 읽지 못했어요.' : e.message); }
+  }
+
+  /** Calls a tool of this server and returns its JSON. */
+  const call = async (name, args = {}) => read(await request('tools/call', { name, arguments: args }));
+
+  /** Draws data by its `view`; with a `from` the view gets a "뒤로" button to it. */
+  function show(data, from) {
+    if (from !== undefined) back = from;
+    drawn++;
+    const draw = views[data.view];
+    if (!draw) return message('이 카드는 아직 없어요', '대화에 나온 내용을 확인해 주세요.');
+    root.replaceChildren(...[draw(data)].flat(Infinity).filter(Boolean));
+  }
+
+  function message(title, text, ...rest) {
+    drawn++;
+    root.replaceChildren(h('h1', {}, title), h('p', { class: 'quiet' }, text), ...rest);
+  }
+
+  /** h('button', { class: 'run', onclick }, '저장'): text is always set as text, never as HTML. */
+  function h(tag, props = {}, ...children) {
+    const el = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === undefined || value === null || value === false) continue;
+      if (key.startsWith('on')) el.addEventListener(key.slice(2), value);
+      else el.setAttribute(key, value === true ? '' : value);
+    }
+    el.append(...children.flat(Infinity).filter(c => c !== null && c !== undefined && c !== false));
+    return el;
+  }
+
+  /** A button that waits for `work`, and shows what went wrong under the card's buttons. */
+  function button(label, kind, work, props = {}) {
+    const el = h('button', { type: 'button', class: kind, ...props }, label);
+    el.addEventListener('click', async () => {
+      const at = drawn;
+      root.querySelectorAll('.error').forEach(e => e.remove());
+      const others = [...root.querySelectorAll('button')].filter(b => !b.disabled);
+      others.forEach(b => { b.disabled = true; });
+      el.textContent = '잠시만요…';
+      try {
+        await work();
+      } catch (e) {
+        if (at === drawn) (el.closest('.stock') || root).append(h('p', { class: 'error', role: 'alert' }, e.message));
+      } finally {
+        others.forEach(b => { b.disabled = false; });
+        el.textContent = label;
+      }
+    });
+    return el;
+  }
+
+  const backButton = () => back && button('뒤로', 'plain', async () => { const to = back; back = null; await to(); });
+
+  /** Rows of a label and a value; a value may have `before`. */
+  const rows = list => h('dl', {}, list.filter(Boolean).map(r => h('div', {}, h('dt', {}, r.label), h('dd', {},
+    r.before ? h('span', { class: 'before' }, r.before, ' → ') : null, r.after))));
+  const notes = (list, warn) => list?.length ? h('ul', { class: warn ? 'notes warn' : 'notes' }, list.map(n => h('li', {}, n))) : null;
+  const MODES = { LIVE: '실전', DRY_RUN: '연습', OFF: '꺼짐' };
+  const mode = m => h('span', { class: `mode ${m}` }, MODES[m] || m);
+  const won = n => `${Number(n).toLocaleString('ko-KR')}원`;
+  const usd = n => `${Number(n).toLocaleString('ko-KR', { maximumFractionDigits: 2 })}달러`;
+
+  /** Tells the model what the user did in the card, so it does not ask again. */
+  const tell = text => request('ui/update-model-context', { content: [{ type: 'text', text }] }).catch(() => {});
+  const open = async url => {
+    const result = await request('ui/open-link', { url });
+    if (result?.isError) throw new Error(`링크를 열지 못했어요. 이 주소를 직접 열어 주세요: ${url}`);
+  };
+
+  async function start() {
+    new ResizeObserver(() => notify('ui/notifications/size-changed',
+      { width: Math.ceil(document.documentElement.clientWidth), height: Math.ceil(root.getBoundingClientRect().height) })).observe(root);
+    try {
+      const result = await request('ui/initialize', { protocolVersion: '2026-01-26', appInfo: { name: 'kis-of-life-card', version: '1.0.0' }, appCapabilities: {} });
+      context(result?.hostContext);
+      notify('ui/notifications/initialized', {});
+    } catch (e) {
+      message('카드를 열지 못했어요', e.message);
+    }
+  }
+
+  return { view: (name, draw) => { views[name] = draw; }, start, show, message, call, open, tell, h, button, backButton, rows, notes, mode, MODES, won, usd,
+    get input() { return input; }, get drawn() { return drawn; } };
+})();
+
+// All automatic trading by stock: does it place real orders, if not why, and one button that changes that.
+(() => {
+  const { h } = KIS;
+  const FIRST = 6;
+  const reload = async () => KIS.show(await KIS.call('show_auto_trading'));
+  const propose = async (tool, args) => KIS.show(await KIS.call(tool, args), reload);
+  /** Not real only because of a mode, which one press can change. */
+  const canGoLive = s => s.rules.some(r => r.enabled && !r.real);
+
+  function rule(r, market) {
+    const change = what => () => propose('preview_rule_change', { kind: r.kind, id: r.id, change: what });
+    return h('div', { class: 'rule' },
+      h('h2', {}, r.label, r.enabled ? '' : ' (꺼짐)'),
+      h('p', { class: 'quiet' }, r.summary, r.heldQuantity > 0 ? `. ${r.mode === 'DRY_RUN' ? '연습으로 ' : ''}${r.heldQuantity}주 보유 중` : ''),
+      h('div', { class: 'row' }, KIS.button(r.enabled ? '끄기' : '켜기', '', change(r.enabled ? 'OFF' : 'ON'), { 'aria-label': `${r.label} 규칙 ${r.enabled ? '끄기' : '켜기'}` }),
+        KIS.button('삭제', 'danger', change('DELETE'), { 'aria-label': `${r.label} 규칙 삭제` })));
+  }
+
+  function stock(s, off) {
+    const live = s.real;
+    const reasons = [...new Set(s.rules.filter(r => r.enabled).flatMap(r => r.blockers))];
+    const why = !s.rules.length ? '자동매매 규칙이 없어요' : live ? '조건이 맞으면 실제 돈으로 주문해요'
+      : !s.rules.some(r => r.enabled) ? '켜진 규칙이 없어요' : reasons.join(', ');
+    const args = { market: s.market, codes: [s.code] };
+    const action = live ? KIS.button('연습으로', 'practice', () => propose('preview_mode_change', { ...args, mode: 'DRY_RUN' }), { 'aria-label': `${s.name} 연습으로 바꾸기` })
+      : canGoLive(s) && !off ? KIS.button('실제 주문 켜기', 'to-live', () => propose('preview_mode_change', { ...args, mode: 'LIVE' }), { 'aria-label': `${s.name} 실제 주문 켜기` }) : null;
+    return h('section', { class: 'stock' },
+      h('div', { class: 'top' }, h('div', { class: 'who' }, h('h2', {}, s.name, ' ', KIS.mode(live ? 'LIVE' : off ? 'OFF' : s.rules.some(r => r.enabled) ? 'DRY_RUN' : 'OFF')),
+        h('p', { class: 'quiet' }, why)), action),
+      s.rules.length ? h('details', {}, h('summary', {}, `규칙 ${s.rules.length}개 보기`), s.rules.map(r => rule(r, s.market))) : null);
+  }
+
+  function settings(now) {
+    const number = (name, label, unit, step) => h('label', { class: 'field' }, h('span', {}, `${label} (${unit})`),
+      h('input', { name, type: 'number', inputmode: step ? 'decimal' : 'numeric', min: step || 1, step: step || 1, value: now[name], required: true }));
+    const mode = h('select', { name: 'mode' }, Object.entries({ OFF: '꺼짐', DRY_RUN: '연습', LIVE: '실전' }).map(([value, text]) =>
+      h('option', { value, selected: value === now.mode }, text)));
+    const form = h('form', { novalidate: true },
+      h('label', { class: 'field' }, h('span', {}, '전체 모드'), mode),
+      number('maxOrderAmount', '1건 한도', '원'), number('maxDailyAmount', '하루 한도', '원'), number('maxDailyOrders', '하루 주문 횟수', '건'),
+      number('usMaxOrderUsd', '미국 1건 한도', '달러', '0.01'), number('usMaxDailyUsd', '미국 하루 한도', '달러', '0.01'), number('usMaxDailyOrders', '미국 하루 횟수', '건'));
+    const save = KIS.button('바뀔 내용 보기', '', async () => {
+      const args = {};
+      for (const el of form.elements) {
+        if (!el.name || String(el.value) === String(now[el.name])) continue;
+        if (!el.checkValidity()) { el.focus(); throw new Error(`${el.closest('label').firstChild.textContent} 값을 확인해 주세요.`); }
+        args[el.name] = el.name === 'mode' ? el.value : Number(el.value);
+      }
+      if (!Object.keys(args).length) throw new Error('바꾼 값이 없어요.');
+      await propose('preview_trading_settings', args);
+    });
+    form.addEventListener('submit', e => { e.preventDefault(); save.click(); });
+    form.append(save);
+    return h('details', {}, h('summary', {}, '전체 모드와 한도'), h('p', { class: 'quiet' }, '종목 모드를 따로 정하지 않은 종목은 전체 모드를 따라요.'), form);
+  }
+
+  KIS.view('autoTrading', data => {
+    const off = data.settings.mode === 'OFF';
+    const withRules = data.stocks.filter(s => s.rules.length);
+    const order = s => s.real ? 0 : canGoLive(s) ? 1 : s.rules.length ? 2 : 3;
+    const stocks = [...data.stocks].sort((a, b) => order(a) - order(b));
+    const ready = off ? [] : stocks.filter(s => !s.real && canGoLive(s));
+    const first = ready[0]?.market;
+    const same = ready.filter(s => s.market === first);
+    const title = !withRules.length ? '자동매매 규칙이 없어요' : data.realStocks ? `${withRules.length}종목 중 ${data.realStocks}종목이 실제로 주문해요` : '지금은 실제 주문이 나가지 않아요';
+    const sub = !withRules.length ? '대화에서 "삼성전자 평균회귀 규칙 만들어 줘"처럼 말하면 추가할 수 있어요.'
+      : off ? '전체 자동매매가 꺼져 있어요. 아래 전체 모드에서 켤 수 있어요.'
+        : ready.length ? `${ready.length}종목은 연습으로만 돌고 있어요.` : '종목별 상태예요.';
+    const more = stocks.length > FIRST ? h('details', {}, h('summary', {}, `${stocks.length - FIRST}종목 더 보기`), stocks.slice(FIRST).map(s => stock(s, off))) : null;
+    return [h('h1', {}, title), h('p', { class: 'quiet' }, sub), data.liveAllowed ? null : KIS.notes(['개발용 서버라 실전이어도 실제 주문은 나가지 않아요.']),
+      stocks.slice(0, FIRST).map(s => stock(s, off)), more, settings(data.settings),
+      h('div', { class: 'actions' }, same.length > 1 ? KIS.button(`${first === 'US' ? '미국 ' : ''}${same.length}종목 모두 실제 주문 켜기`, 'live',
+        () => propose('preview_mode_change', { market: first, codes: same.map(s => s.code).slice(0, 20), mode: 'LIVE' })) : null,
+      KIS.button('새로 고침', 'plain', reload))];
+  });
+})();
+
+// A change waiting for a yes (McpChangeDesk). A connection without 주문 허용 opens the signed-in page instead.
+KIS.view('change', data => {
+  const { h } = KIS;
+  const lines = KIS.rows(data.lines);
+  if (data.state === 'APPLIED') {
+    return [h('h1', { class: 'done' }, '적용했어요'), h('p', {}, data.title), lines, h('div', { class: 'actions' }, KIS.backButton())];
+  }
+  const id = { confirmationId: data.confirmationId };
+  const applied = async now => {
+    KIS.show(now);
+    await KIS.tell(`사용자가 카드에서 확정했고 적용됐어요: ${data.title}`);
+  };
+  const view = KIS.drawn;
+  const check = async () => {
+    const now = await KIS.call('get_change_status', id);
+    if (KIS.drawn !== view) return true;
+    if (now.state !== 'APPLIED') return false;
+    await applied(now);
+    return true;
+  };
+  check().catch(() => KIS.drawn === view && KIS.message('시간이 지나 확인할 수 없어요', '바뀐 것은 없어요. 대화에서 다시 요청하면 새로 만들어요.', KIS.backButton() || ''));   // an old card in a reopened chat
+
+  const status = h('p', { class: 'quiet', role: 'status' }, data.cardMayConfirm ? '누르기 전에는 아무것도 바뀌지 않아요.'
+    : 'KIS OF LIFE 확인 화면이 열려요. 거기서 한 번 더 누르면 적용돼요.');
+  const go = data.cardMayConfirm
+    ? KIS.button(data.confirmLabel, data.realMoney ? 'live' : 'run', async () => applied(await KIS.call('confirm_change', id)))
+    : KIS.button('확인 화면 열기', data.realMoney ? 'live' : 'run', async () => {
+      await KIS.open(data.confirmUrl);
+      status.textContent = '열린 화면에서 누르면 여기도 바뀌어요.';
+      let left = 60;
+      const timer = setInterval(async () => {
+        if (KIS.drawn !== view || left-- <= 0) return clearInterval(timer);
+        if (document.hidden) return;
+        try { if (await check()) clearInterval(timer); } catch { clearInterval(timer); }
+      }, 5000);
+    });
+  return [h('h1', {}, data.title), lines, KIS.notes(data.notes, data.realMoney), h('div', { class: 'actions' }, go, KIS.backButton()), status];
+});
+
+// An order, or a change of one, waiting for a yes (McpTradingTools). The confirmation number works once, for a few minutes.
+(() => {
+  const { h } = KIS;
+  const SIDES = { BUY: '매수', SELL: '매도' };
+  const TYPES = { MARKET: '시장가', BEST: '최유리 IOC', LIMIT: '지정가' };
+
+  const confirmable = (data, previewTool, label, kind, confirm) => {
+    const actions = h('div', { class: 'actions' }, KIS.button(label, kind, confirm));
+    const view = KIS.drawn;
+    setTimeout(() => {
+      if (KIS.drawn !== view) return;
+      actions.replaceChildren(h('p', { class: 'quiet', role: 'status' }, '시간이 지나 가격을 다시 확인해야 해요.'),
+        KIS.button('다시 미리보기', '', async () => KIS.show(await KIS.call(previewTool, KIS.input))));
+    }, data.expiresInSeconds * 1000);
+    return actions;
+  };
+
+  const order = (us) => data => {
+    const p = data.preview;
+    const money = us ? KIS.usd : KIS.won;
+    const what = `${p.name} ${p.quantity.toLocaleString('ko-KR')}주 ${SIDES[p.side]}`;
+    const list = KIS.rows([
+      { label: '주문 방식', after: us ? `지정가 ${money(p.limitPrice)}` : TYPES[p.type] || p.type },
+      { label: '현재가', after: money(p.currentPrice) },
+      { label: '예상 금액', after: money(us ? p.estimatedUsd : p.estimatedAmount) },
+      { label: p.side === 'BUY' ? '살 수 있는 수량' : '팔 수 있는 수량', after: `${p.available.toLocaleString('ko-KR')}주` },
+    ]);
+    const head = [h('h1', {}, what), h('p', {}, KIS.mode(data.mode), ' ', data.modeMeaning.replace(/^[^:]+: /, '')), list];
+    if (us && p.sessionOpen === false) head.push(KIS.notes([`지금은 주문 시간이 아니에요 (${p.sessionHours}).`], true));
+    if (data.mode === 'OFF') return head;
+    const live = data.mode === 'LIVE';
+    return [head, confirmable(data, us ? 'preview_us_order' : 'preview_domestic_order', live ? `실제로 ${SIDES[p.side]} 주문` : '연습으로 기록', live ? 'live' : 'practice', async () => {
+      const result = await KIS.call(us ? 'place_us_order' : 'place_domestic_order', { confirmationId: data.confirmationId });
+      const o = result.order;
+      const title = result.placed ? '주문을 냈어요' : o?.status === 'DRY_RUN' ? '연습으로 기록했어요' : '주문하지 않았어요';
+      const why = result.message || o?.message || (result.placed ? '체결은 알림으로 알려 드려요.' : '');
+      KIS.message(title, `${what}${why ? `. ${why}` : ''}`);
+      await KIS.tell(`사용자가 카드에서 눌렀어요: ${what}. 결과: ${title}. ${why}`);
+    })];
+  };
+  KIS.view('order', order(false));
+  KIS.view('usOrder', order(true));
+
+  KIS.view('orderChange', data => {
+    const cancel = data.preview.action === 'CANCEL';
+    return [h('h1', {}, cancel ? '주문 취소' : '주문 정정'), h('p', {}, data.summary),
+      confirmable(data, 'preview_order_change', cancel ? '주문 취소하기' : '주문 정정하기', cancel ? '' : 'live', async () => {
+        const result = await KIS.call('confirm_order_change', { confirmationId: data.confirmationId });
+        KIS.message(result.done ? '처리했어요' : '처리하지 못했어요', result.message || data.summary);
+        await KIS.tell(`사용자가 카드에서 눌렀어요: ${data.summary}. 결과: ${result.done ? '처리됨' : '실패'} ${result.message || ''}`);
+      })];
+  });
+})();
+
+KIS.start();</script>
+</body>
+</html>
