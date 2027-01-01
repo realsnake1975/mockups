@@ -1,0 +1,8 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>카드 시안</title>
+<style>body{margin:0;font-family:system-ui,sans-serif}</style></head>
+<body><div id="card"></div>
+<script src="host.js"></script><script src="sample-server.js"></script><script>
+const q=new URLSearchParams(location.search),theme=q.get('theme')||'dark';document.body.style.background=theme==='dark'?'#20242b':'#fdfdfc';if(q.get('mode'))S.orderMode=q.get('mode');
+fetch('card.html').then(r=>r.text()).then(async html=>{await mount(html,{theme,args:{},result:q.get('tool')||'show_auto_trading'});
+});
+</script></body></html>
